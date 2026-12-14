@@ -51,6 +51,12 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     HOME=/tmp \
     MPLCONFIGDIR=/tmp/matplotlib
 
+# Pull Debian security fixes published after the pinned base image (e.g. perl-base CVEs).
+# hadolint ignore=DL3005
+RUN apt-get update \
+ && apt-get -y --no-install-recommends upgrade \
+ && rm -rf /var/lib/apt/lists/*
+
 # Non-root identity (numeric for K8s runAsNonRoot / runAsUser)
 RUN groupadd --system --gid 10001 app \
  && useradd --system --uid 10001 --gid app --home-dir /tmp --shell /usr/sbin/nologin app \

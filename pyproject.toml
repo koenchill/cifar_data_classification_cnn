@@ -14,14 +14,14 @@ dependencies = [
   "torch==2.7.1",
   "torchvision==0.22.1",
   "matplotlib==3.9.4",
-  "onnx==1.17.0",
+  "onnx==1.22.0",
   "onnxruntime==1.22.0",
   "fastapi==0.115.6",
   "uvicorn==0.34.0",
   "python-multipart==0.0.20",
-  "PyJWT==2.10.1",
+  "PyJWT==2.15.0",
   "cryptography==44.0.0",
-  "Pillow==11.1.0",
+  "Pillow==13.0.0",
   "httpx==0.28.1",
 ]
 
