@@ -107,7 +107,7 @@ jobs:
           test -f backend.hcl || cp backend.hcl.example backend.hcl
           terraform init -backend-config=backend.hcl
           terraform plan -var-file=../../Data/staging.tfvars.json -out=tfplan
-          terraform show -no-color tfplan > "${GITHUB_WORKSPACE}/docs/evidence/release-d/phase-13-plan-staging.txt"
+          terraform show -no-color tfplan > "${GITHUB_WORKSPACE}/backend/docs/evidence/release-d/phase-13-plan-staging.txt"
 
       - name: Upload plan artifact
         uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08 # v4.6.0

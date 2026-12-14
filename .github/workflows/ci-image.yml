@@ -135,7 +135,7 @@ jobs:
           fi
           docker run --rm \
             -v /var/run/docker.sock:/var/run/docker.sock \
-            -v "$PWD/deploy/docker/trivyignore:/.trivyignore:ro" \
+            -v "$PWD/backend/deploy/docker/trivyignore:/.trivyignore:ro" \
             aquasec/trivy:0.66.0 image \
             --severity CRITICAL \
             --ignore-unfixed \

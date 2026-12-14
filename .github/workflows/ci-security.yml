@@ -175,7 +175,7 @@ jobs:
       - name: OWASP ZAP baseline DAST
         run: |
           docker run --rm --network host \
-            -v "$PWD/artifacts/security:/zap/wrk:rw" \
+            -v "$PWD/app/artifacts/security:/zap/wrk:rw" \
             -t "$ZAP_IMAGE" \
             zap-baseline.py \
               -t "http://127.0.0.1:${DAST_PORT}" \
