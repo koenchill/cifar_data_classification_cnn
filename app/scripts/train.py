@@ -54,9 +54,9 @@ def main() -> None:
     smoke_batches = 3 if args.smoke else raw.get("smoke_max_batches")
     epochs = 1 if args.smoke else int(raw["epochs"])
     artifact_dir = (
-        "artifacts/baseline_smoke"
+        "app/artifacts/baseline_smoke"
         if args.smoke
-        else str(raw.get("artifact_dir", "artifacts/baseline"))
+        else str(raw.get("artifact_dir", "app/artifacts/baseline"))
     )
     train_cfg = TrainConfig(
         epochs=epochs,

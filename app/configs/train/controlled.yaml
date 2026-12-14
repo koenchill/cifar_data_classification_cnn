@@ -6,7 +6,7 @@ batch_size: 32
 seed: 42
 device: cpu
 log_every_n_batches: 50
-artifact_dir: artifacts/controlled
+artifact_dir: app/artifacts/controlled
 early_stop_patience: 3
 early_stop_min_delta: 0.0001
 scheduler: step

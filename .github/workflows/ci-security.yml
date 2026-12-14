@@ -48,13 +48,13 @@ jobs:
 
       - name: Bandit SAST
         run: |
-          mkdir -p artifacts/security
-          bandit -c pyproject.toml -r app/src backend/src -f json -o artifacts/security/sast-bandit.json
+          mkdir -p app/artifacts/security
+          bandit -c pyproject.toml -r app/src backend/src -f json -o app/artifacts/security/sast-bandit.json
           bandit -c pyproject.toml -r app/src backend/src
 
       - name: Semgrep SAST
         run: |
-          mkdir -p artifacts/security
+          mkdir -p app/artifacts/security
           docker run --rm \
             -v "$PWD:/src" \
             -w /src \
@@ -73,7 +73,7 @@ jobs:
         uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08 # v4.6.0
         with:
           name: sast-reports
-          path: artifacts/security/sast-*.json
+          path: app/artifacts/security/sast-*.json
 
   sca:
     name: sca
@@ -94,12 +94,12 @@ jobs:
           python -m pip install --upgrade pip setuptools wheel
           python -m pip install -e ".[dev]" \
             --extra-index-url https://download.pytorch.org/whl/cpu
-          mkdir -p artifacts/security
+          mkdir -p app/artifacts/security
 
       - name: pip-audit SCA + allowlist gate
         run: |
-          pip-audit --progress-spinner off -f json -o artifacts/security/sca-pip-audit.json || true
-          python backend/scripts/check_sca_allowlist.py --report artifacts/security/sca-pip-audit.json
+          pip-audit --progress-spinner off -f json -o app/artifacts/security/sca-pip-audit.json || true
+          python backend/scripts/check_sca_allowlist.py --report app/artifacts/security/sca-pip-audit.json
 
       - name: Trivy filesystem SCA (CRITICAL gate)
         run: |
@@ -111,7 +111,7 @@ jobs:
               --ignore-unfixed \
               --exit-code 1 \
               --format json \
-              --output artifacts/security/sca-trivy.json \
+              --output app/artifacts/security/sca-trivy.json \
               .
 
       - name: OSV-Scanner SCA
@@ -126,14 +126,14 @@ jobs:
               --output=/src/artifacts/security/sca-osv.json \
               /src \
             || true
-          test -s artifacts/security/sca-osv.json || echo '{"results":[],"note":"osv-empty-or-tool-warning"}' > artifacts/security/sca-osv.json
+          test -s app/artifacts/security/sca-osv.json || echo '{"results":[],"note":"osv-empty-or-tool-warning"}' > app/artifacts/security/sca-osv.json
 
       - name: Upload SCA reports
         if: always()
         uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08 # v4.6.0
         with:
           name: sca-reports
-          path: artifacts/security/sca-*.json
+          path: app/artifacts/security/sca-*.json
 
   dast:
     name: dast
@@ -154,13 +154,13 @@ jobs:
           python -m pip install --upgrade pip setuptools wheel
           python -m pip install -e ".[dev]" \
             --extra-index-url https://download.pytorch.org/whl/cpu
-          mkdir -p artifacts/security
+          mkdir -p app/artifacts/security
 
       - name: Start DAST target API
         run: |
           python backend/scripts/start_dast_target.py --host 127.0.0.1 --port "$DAST_PORT" \
-            > artifacts/security/dast-target.log 2>&1 &
-          echo $! > artifacts/security/dast-target.pid
+            > app/artifacts/security/dast-target.log 2>&1 &
+          echo $! > app/artifacts/security/dast-target.pid
           for i in $(seq 1 60); do
             if curl -fsS "http://127.0.0.1:${DAST_PORT}/health" >/dev/null; then
               echo "DAST target healthy"
@@ -169,13 +169,13 @@ jobs:
             sleep 2
           done
           echo "DAST target failed to become healthy" >&2
-          cat artifacts/security/dast-target.log >&2 || true
+          cat app/artifacts/security/dast-target.log >&2 || true
           exit 1
 
       - name: OWASP ZAP baseline DAST
         run: |
           docker run --rm --network host \
-            -v "$PWD/artifacts/security:/zap/wrk:rw" \
+            -v "$PWD/app/artifacts/security:/zap/wrk:rw" \
             -t "$ZAP_IMAGE" \
             zap-baseline.py \
               -t "http://127.0.0.1:${DAST_PORT}" \
@@ -187,8 +187,8 @@ jobs:
       - name: Stop DAST target
         if: always()
         run: |
-          if [ -f artifacts/security/dast-target.pid ]; then
-            kill "$(cat artifacts/security/dast-target.pid)" || true
+          if [ -f app/artifacts/security/dast-target.pid ]; then
+            kill "$(cat app/artifacts/security/dast-target.pid)" || true
           fi
 
       - name: Upload DAST reports
@@ -197,6 +197,6 @@ jobs:
         with:
           name: dast-reports
           path: |
-            artifacts/security/dast-zap.html
-            artifacts/security/dast-zap.json
-            artifacts/security/dast-target.log
+            app/artifacts/security/dast-zap.html
+            app/artifacts/security/dast-zap.json
+            app/artifacts/security/dast-target.log

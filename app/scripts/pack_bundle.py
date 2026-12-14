@@ -35,7 +35,7 @@ def _tiny_train(model: SimpleCNN) -> SimpleCNN:
 
 
 def main() -> None:
-    evidence = Path("docs/evidence/release-b")
+    evidence = Path("backend/docs/evidence/release-b")
     evidence.mkdir(parents=True, exist_ok=True)
     bundles = Path("backend/models/bundles")
     model = _tiny_train(SimpleCNN())

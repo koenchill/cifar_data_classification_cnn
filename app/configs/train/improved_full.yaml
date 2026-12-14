@@ -3,8 +3,8 @@
 #   python app/scripts/train_controlled.py --config app/configs/train/improved_full.yaml --live
 # Then report on locked test (do not tune on this):
 #   python app/scripts/evaluate_rigorous.py --live --model ImprovedCNN \
-#     --checkpoint artifacts/improved_full/model_best.pth \
-#     --out-dir artifacts/improved_full_rigorous
+#     --checkpoint app/artifacts/improved_full/model_best.pth \
+#     --out-dir app/artifacts/improved_full_rigorous
 model: ImprovedCNN
 batch_norm: true
 dropout: true
@@ -17,7 +17,7 @@ batch_size: 64
 seed: 42
 device: cpu
 log_every_n_batches: 100
-artifact_dir: artifacts/improved_full
+artifact_dir: app/artifacts/improved_full
 early_stop_patience: 7
 early_stop_min_delta: 0.0001
 scheduler: step

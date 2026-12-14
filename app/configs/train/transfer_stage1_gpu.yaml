@@ -17,7 +17,7 @@ batch_size: 128
 seed: 42
 device: cuda
 log_every_n_batches: 50
-artifact_dir: artifacts/transfer_stage1_gpu
+artifact_dir: app/artifacts/transfer_stage1_gpu
 early_stop_patience: 4
 early_stop_min_delta: 0.0001
 scheduler: cosine

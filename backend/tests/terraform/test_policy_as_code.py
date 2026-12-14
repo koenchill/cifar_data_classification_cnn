@@ -6,7 +6,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-TF_ROOT = ROOT / "infra" / "terraform"
+TF_ROOT = ROOT / "backend" / "infra" / "terraform"
 
 
 def _tf_files() -> list[Path]:
