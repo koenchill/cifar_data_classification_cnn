@@ -13,7 +13,7 @@ Produce a portable, self-describing, integrity-protected release candidate.
 
 ## Allowed paths
 
-- `src/cifar_cnn/inference/`
+- `backend/src/cifar_cnn/inference/`
 - `scripts/`
 - `models/`
 - `artifacts/`

@@ -14,7 +14,7 @@ Close **all** student-guide requirements and Release A with linked evidence (no 
 
 ## Allowed paths
 
-- `src/cifar_cnn/evaluation/`
+- `app/src/cifar_cnn/evaluation/`
 - `scripts/`
 - `models/`
 - `cnn_model.pth` (repo-root guide path; gitignored)

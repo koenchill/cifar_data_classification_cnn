@@ -10,8 +10,8 @@
 
 | Tool | Scope | Gate |
 |---|---|---|
-| Bandit | `src/` | Fail on findings (`pyproject.toml` bandit config) |
-| Semgrep | `src/` with `p/python` + `p/owasp-top-ten` | Fail on error-severity matches (`--error`) |
+| Bandit | `app/`, `backend/` | Fail on findings (`pyproject.toml` bandit config) |
+| Semgrep | repository root (`app/`, `backend/`) with `p/python` + `p/owasp-top-ten` | Fail on error-severity matches (`--error`) |
 
 Also retained in `ci-pr` lint-test: Bandit + `detect-secrets`.
 

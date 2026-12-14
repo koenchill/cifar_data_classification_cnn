@@ -13,7 +13,7 @@ Add typed config, determinism, resumable checkpoints, early stopping, scheduling
 
 ## Allowed paths
 
-- `src/cifar_cnn/training/`
+- `app/src/cifar_cnn/training/`
 - `configs/train/`
 - `scripts/`
 - `tests/`

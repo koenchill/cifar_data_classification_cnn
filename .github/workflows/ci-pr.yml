@@ -38,13 +38,13 @@ jobs:
             --extra-index-url https://download.pytorch.org/whl/cpu
 
       - name: Ruff
-        run: ruff check src tests scripts
+        run: ruff check app backend tests scripts
 
       - name: Mypy
         run: mypy
 
       - name: Bandit (lightweight SAST)
-        run: bandit -c pyproject.toml -r src
+        run: bandit -c pyproject.toml -r app backend
 
       - name: Secret scan
         run: detect-secrets scan --baseline .secrets.baseline

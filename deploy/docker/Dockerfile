@@ -24,7 +24,8 @@ RUN python -m venv /opt/venv
 ENV PATH="/opt/venv/bin:${PATH}"
 
 COPY pyproject.toml README.md LICENSE ./
-COPY src ./src
+COPY app/src ./app/src
+COPY backend/src ./backend/src
 
 # CPU torch index keeps the serve image smaller than the CUDA default.
 # Package versions are pinned in pyproject.toml (DL3013 N/A for local path install).
@@ -50,6 +51,12 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     HOME=/tmp \
     MPLCONFIGDIR=/tmp/matplotlib
 
+# Pull Debian security fixes published after the pinned base image (e.g. perl-base CVEs).
+# hadolint ignore=DL3005
+RUN apt-get update \
+ && apt-get -y --no-install-recommends upgrade \
+ && rm -rf /var/lib/apt/lists/*
+
 # Non-root identity (numeric for K8s runAsNonRoot / runAsUser)
 RUN groupadd --system --gid 10001 app \
  && useradd --system --uid 10001 --gid app --home-dir /tmp --shell /usr/sbin/nologin app \
@@ -59,7 +66,9 @@ RUN groupadd --system --gid 10001 app \
 WORKDIR /app
 
 COPY --from=builder --chown=app:app /opt/venv /opt/venv
-COPY --chown=app:app src/cifar_cnn ./src/cifar_cnn
+# cifar_cnn is a namespace package split across app/ and backend/; both portions land in one directory.
+COPY --chown=app:app app/src/cifar_cnn ./src/cifar_cnn
+COPY --chown=app:app backend/src/cifar_cnn ./src/cifar_cnn
 COPY --chown=app:app models/bundles/simple_cnn-1.0.1 ./models/bundles/simple_cnn-1.0.1
 COPY --chown=app:app configs/serve ./configs/serve
 

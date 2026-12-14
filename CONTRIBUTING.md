@@ -65,7 +65,7 @@ Include:
 
 | Change touches | Reviewer focus |
 |---|---|
-| `src/cifar_cnn/data`, splits, guide baseline | Guide contract + leakage |
+| `app/src/cifar_cnn/data`, splits, guide baseline | Guide contract + leakage |
 | `infra/`, `deploy/`, `.github/` | CODEOWNERS; least privilege; no secrets |
 | Model/training | Repro, metrics honesty, intended-use claims |
 | Docs/governance only | Claim language; RACI/risk consistency |

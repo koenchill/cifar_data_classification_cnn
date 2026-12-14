@@ -143,11 +143,11 @@ python scripts/pack_bundle.py
 
 | Path | Own as App Owner? | Notes |
 |---|---|---|
-| `src/cifar_cnn/api/` | **Primary** | FastAPI app factory, auth, predict |
+| `backend/src/cifar_cnn/api/` | **Primary** | FastAPI app factory, auth, predict |
 | `configs/serve/` | **Primary** | Dev/prod API knobs |
 | `deploy/docker/` | Shared w/ Platform | Image used to serve |
 | `deploy/kustomize/`, `deploy/argocd/` | Shared w/ Platform | Desired state |
-| `src/cifar_cnn/training/`, `models/` | Consult Model owner | Training & architectures |
+| `app/src/cifar_cnn/training/`, `models/` | Consult Model owner | Training & architectures |
 | `docs/runbooks/` | Shared w/ SRE | Ops procedures |
 | `docs/governance/` | Shared w/ AI/Security | Policy & risk |
 

@@ -40,7 +40,9 @@ def assert_artifact_write_allowed(
 
     rel = normalize_rel_path(path, cwd=cwd)
     rel_posix = rel.as_posix()
-    blocked_prefixes = ("src/", "tests/", ".git/", ".github/")
+    # Code and VCS trees are never writable through training APIs.
+    # app/, backend/ and frontend/ replaced src/; keep this list in step with the structure rule.
+    blocked_prefixes = ("src/", "app/", "backend/", "frontend/", "tests/", ".git/", ".github/")
     if any(rel_posix == p.rstrip("/") or rel_posix.startswith(p) for p in blocked_prefixes):
         raise ArtifactWriteDenied(
             f"Identity '{identity}' denied write to code/VCS path '{rel_posix}'"

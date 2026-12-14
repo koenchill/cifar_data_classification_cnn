@@ -14,7 +14,7 @@ Implement the guide’s exact CIFAR-10 load/transform/DataLoader contract, then 
 
 ## Allowed paths
 
-- `src/cifar_cnn/data/`
+- `app/src/cifar_cnn/data/`
 - `configs/data/`
 - `tests/unit/`
 - `tests/fixtures/`
@@ -61,7 +61,7 @@ Implement the guide’s exact CIFAR-10 load/transform/DataLoader contract, then 
 
 ## Deliverables
 
-- `src/cifar_cnn/data/` modules + tests
+- `app/src/cifar_cnn/data/` modules + tests
 - `configs/data/baseline.yaml` (guide loader flags)
 - `docs/model_cards/data_card.md`
 - `data/splits/split_manifest.json`

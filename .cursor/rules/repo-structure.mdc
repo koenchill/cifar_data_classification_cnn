@@ -1,15 +1,18 @@
 ---
-description: App-root gold-standard layout for this CIFAR CNN enterprise repo
+description: frontend / backend / app layout for this CIFAR CNN enterprise repo
 alwaysApply: true
 ---
 
 # Repository structure
 
-Use the `src/` layout. Installable package lives at `src/cifar_cnn/`.
+Three code roots: `app/` (ML), `backend/` (serving) and `frontend/` (reserved). The installable package is `cifar_cnn`, a PEP 420
+namespace package split across `app/src/cifar_cnn/` and `backend/src/cifar_cnn/`.
 
 | Path | Purpose |
 |---|---|
-| `src/cifar_cnn/` | Application + ML library code only |
+| `app/src/cifar_cnn/` | ML library: `data`, `models`, `training`, `evaluation`, `utils` |
+| `backend/src/cifar_cnn/` | Serving: `api` (FastAPI) and `inference` (ONNX runtime, model bundle) |
+| `frontend/` | Reserved for a UI. No code yet; see `frontend/README.md` |
 | `configs/` | Typed configs by concern (`data`, `model`, `train`, `serve`) |
 | `scripts/` | Thin CLIs; no business logic |
 | `tests/` | `unit`, `integration`, `contract`, `security`, `e2e`, `fixtures` |
@@ -23,7 +26,11 @@ Use the `src/` layout. Installable package lives at `src/cifar_cnn/`.
 
 ## Rules
 
-- Do not invent parallel top-level packages (`app/`, `backend/`, flat modules at root).
+- Dependencies point one way: `backend/` may import from `app/`; `app/` never imports `cifar_cnn.api` or `cifar_cnn.inference`.
+- Never add `__init__.py` to `app/src/cifar_cnn/` or `backend/src/cifar_cnn/`; that would break the namespace package.
+- Do not invent other top-level packages (no new top-level code folders, no flat modules at root).
+- Code trees (`app/`, `backend/`, `frontend/`, `tests/`, `.git/`, `.github/`) are never writable through training APIs
+  (`cifar_cnn.training.authz`). Keep that list in step with this table.
 - Guide baseline artifacts stay at `models/cnn_model.pth` for Phase 5 compliance.
 - Secrets never enter git; use `.env.example` templates only.
 - Prefer edits inside the phase card's Allowed paths.
