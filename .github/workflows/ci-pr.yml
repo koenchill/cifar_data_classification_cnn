@@ -44,7 +44,7 @@ jobs:
         run: mypy
 
       - name: Bandit (lightweight SAST)
-        run: bandit -c pyproject.toml -r app backend
+        run: bandit -c pyproject.toml -r app/src backend/src
 
       - name: Secret scan
         run: detect-secrets scan --baseline .secrets.baseline
