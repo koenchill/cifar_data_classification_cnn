@@ -14,13 +14,13 @@ Produce a portable, self-describing, integrity-protected release candidate.
 ## Allowed paths
 
 - `backend/src/cifar_cnn/inference/`
-- `scripts/`
-- `models/`
+- `app/scripts/`
+- `backend/models/`
 - `artifacts/`
 - `docs/model_cards/`
 - `docs/governance/`
 - `docs/evidence/release-b/`
-- `tests/`
+- `backend/tests/`
 
 ## Forbidden
 

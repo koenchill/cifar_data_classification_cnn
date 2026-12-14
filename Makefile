@@ -16,9 +16,9 @@ lock:
 	$(PYTHON) -m pip freeze > requirements.lock
 
 lint:
-	$(PYTHON) -m ruff check app backend tests scripts
+	$(PYTHON) -m ruff check app backend
 	$(PYTHON) -m mypy
-	$(PYTHON) -m bandit -c pyproject.toml -r app backend
+	$(PYTHON) -m bandit -c pyproject.toml -r app/src backend/src
 
 test:
 	pytest -q

@@ -8,7 +8,7 @@
 | Memory | 512Mi / 1Gi | 2Gi |
 | HA floor | HPA `minReplicas` ≥ 2 (prod ≥ 3) | |
 
-Do **not** guess limits — re-run `scripts/measure_capacity.py` before changing.
+Do **not** guess limits — re-run `backend/scripts/measure_capacity.py` before changing.
 
 ## Scale up (load)
 

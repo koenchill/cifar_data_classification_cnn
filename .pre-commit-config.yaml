@@ -38,4 +38,4 @@ repos:
       - id: bandit
         pass_filenames: false
         always_run: true
-        args: ["-c", "pyproject.toml", "-r", "app", "backend"]
+        args: ["-c", "pyproject.toml", "-r", "app/src", "backend/src"]

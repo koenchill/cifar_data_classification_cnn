@@ -11,7 +11,8 @@ on:
       - "deploy/docker/**"
       - "backend/src/cifar_cnn/api/**"
       - "backend/src/cifar_cnn/inference/**"
-      - "models/bundles/**"
+      - "backend/models/bundles/**"
+      - "backend/configs/serve/**"
       - "pyproject.toml"
       - ".github/workflows/ci-image.yml"
   push:
@@ -20,7 +21,8 @@ on:
       - "deploy/docker/**"
       - "backend/src/cifar_cnn/api/**"
       - "backend/src/cifar_cnn/inference/**"
-      - "models/bundles/**"
+      - "backend/models/bundles/**"
+      - "backend/configs/serve/**"
       - "pyproject.toml"
       - ".github/workflows/ci-image.yml"
   workflow_dispatch:

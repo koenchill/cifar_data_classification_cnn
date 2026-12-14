@@ -49,7 +49,7 @@ class ControlledTrainConfig:
     cutout: bool = False
     cutout_p: float = 0.5
     data_root: str = "./data"
-    split_manifest: str = "data/splits/split_manifest.json"
+    split_manifest: str = "app/data/splits/split_manifest.json"
     export_state_dict: str = "model_best.pth"
     pretrained: bool = False
     freeze_mode: str = "none"

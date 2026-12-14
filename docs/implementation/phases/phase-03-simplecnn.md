@@ -15,8 +15,8 @@ Implement the guide’s exact `SimpleCNN` (no advanced substitutions) and prove 
 ## Allowed paths
 
 - `app/src/cifar_cnn/models/`
-- `configs/model/`
-- `tests/unit/`
+- `app/configs/model/`
+- `app/tests/unit/`
 - `docs/model_cards/`
 - `docs/evidence/release-a/`
 - `docs/implementation/GUIDE_TRACEABILITY.md`
@@ -52,7 +52,7 @@ Implement the guide’s exact `SimpleCNN` (no advanced substitutions) and prove 
 ## Deliverables
 
 - `app/src/cifar_cnn/models/simple_cnn.py`
-- `configs/model/simple_cnn.yaml`
+- `app/configs/model/simple_cnn.yaml`
 - `docs/model_cards/simplecnn_summary.md`
 - Updated `GUIDE_TRACEABILITY.md` Step 2 rows
 - `docs/evidence/release-a/phase-03-gate.md`
@@ -66,7 +66,7 @@ Implement the guide’s exact `SimpleCNN` (no advanced substitutions) and prove 
 ## Verify
 
 ```text
-pytest -q tests/unit -k simple_cnn
+pytest -q app/tests/unit -k simple_cnn
 ```
 
 ## Done when

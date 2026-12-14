@@ -152,7 +152,7 @@ def subset_from_indices(dataset: Dataset[Any], indices: list[int]) -> Subset[Any
 def build_train_val_loaders_from_manifest(
     config: GuideDataConfig | None = None,
     *,
-    split_manifest: str | Path = "data/splits/split_manifest.json",
+    split_manifest: str | Path = "app/data/splits/split_manifest.json",
     train_augment: bool = False,
     color_jitter: bool = False,
     cutout: bool = False,

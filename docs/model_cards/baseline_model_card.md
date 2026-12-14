@@ -34,7 +34,7 @@ Evidence artifacts:
 
 | Path | Role |
 |---|---|
-| `models/cnn_model.pth` | Repo-canonical `state_dict` |
+| `app/models/cnn_model.pth` | Repo-canonical `state_dict` |
 | `cnn_model.pth` (repo root) | Guide-literal path (gitignored) |
 
 Load with application helper (`weights_only` when available); optional SHA-256 pin.

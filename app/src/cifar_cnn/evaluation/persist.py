@@ -8,7 +8,7 @@ import torch.nn as nn
 
 from cifar_cnn.models.simple_cnn import load_state_dict, save_state_dict
 
-REPO_MODEL_PATH = Path("models/cnn_model.pth")
+REPO_MODEL_PATH = Path("app/models/cnn_model.pth")
 GUIDE_MODEL_PATH = Path("cnn_model.pth")
 
 
@@ -18,7 +18,7 @@ def save_baseline_model(
     repo_path: str | Path = REPO_MODEL_PATH,
     guide_path: str | Path = GUIDE_MODEL_PATH,
 ) -> tuple[Path, Path]:
-    """Write ``models/cnn_model.pth`` and guide-literal ``cnn_model.pth``."""
+    """Write ``app/models/cnn_model.pth`` and guide-literal ``cnn_model.pth``."""
     repo = save_state_dict(model, repo_path)
     guide = save_state_dict(model, guide_path)
     print("Model saved successfully!")

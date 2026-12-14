@@ -15,14 +15,14 @@ Close **all** student-guide requirements and Release A with linked evidence (no 
 ## Allowed paths
 
 - `app/src/cifar_cnn/evaluation/`
-- `scripts/`
-- `models/`
+- `app/scripts/`
+- `app/models/`
 - `cnn_model.pth` (repo-root guide path; gitignored)
 - `artifacts/`
 - `docs/model_cards/`
 - `docs/evidence/release-a/`
 - `docs/implementation/GUIDE_TRACEABILITY.md`
-- `tests/`
+- `app/tests/`
 
 ## Forbidden
 
@@ -53,7 +53,7 @@ Close **all** student-guide requirements and Release A with linked evidence (no 
 ### Persistence (Step 7) — exact path compatibility
 
   - [x] `torch.save(net.state_dict(), …)`
-  - [x] Write `models/cnn_model.pth` (repo layout)
+  - [x] Write `app/models/cnn_model.pth` (repo layout)
   - [x] Also write repo-root `cnn_model.pth` **or** prove load-equivalence to guide path in tests
   - [x] Verify load + inference in a clean process
   - [x] Print/log “Model saved successfully!” (or equivalent evidence)
@@ -70,7 +70,7 @@ Close **all** student-guide requirements and Release A with linked evidence (no 
 
 - Evaluation metrics file (accuracy on 10k; optional loss)
 - 8-image gallery with Actual/Predicted labels
-- `models/cnn_model.pth` and guide-compatible `cnn_model.pth` (or equivalence proof)
+- `app/models/cnn_model.pth` and guide-compatible `cnn_model.pth` (or equivalence proof)
 - Load/inference test
 - `docs/model_cards/baseline_model_card.md`
 - `docs/evidence/release-a/learning_why_image_classification.md`
@@ -88,7 +88,7 @@ Close **all** student-guide requirements and Release A with linked evidence (no 
 ## Verify
 
 ```text
-pytest -q tests/integration -k "baseline_eval or gallery or model_save"
+pytest -q app/tests/integration -k "baseline_eval or gallery or model_save"
 Test-Path docs/evidence/release-a/guide_questions.md
 Test-Path docs/implementation/GUIDE_TRACEABILITY.md
 ```

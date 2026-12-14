@@ -5,33 +5,43 @@ alwaysApply: true
 
 # Repository structure
 
-Three code roots: `app/` (ML), `backend/` (serving) and `frontend/` (reserved). The installable package is `cifar_cnn`, a PEP 420
+All project code and its data live in three roots: `app/` (ML), `backend/` (serving) and `frontend/` (reserved). Platform and governance
+folders (`deploy/`, `infra/`, `docs/`, `security/`, `.github/`) stay at the repo root. The installable package is `cifar_cnn`, a PEP 420
 namespace package split across `app/src/cifar_cnn/` and `backend/src/cifar_cnn/`.
 
 | Path | Purpose |
 |---|---|
 | `app/src/cifar_cnn/` | ML library: `data`, `models`, `training`, `evaluation`, `utils` |
+| `app/configs/` | Typed configs: `data`, `model`, `train`, `experiments` |
+| `app/scripts/` | Thin ML CLIs (train, evaluate, select champion, pack bundle); no business logic |
+| `app/tests/` | `unit` (ML), `integration` (baseline eval, champion selection), `fixtures` |
+| `app/notebooks/` | Exploration only; never the production path |
+| `app/data/` | Local datasets; track manifests under `app/data/splits/` only |
+| `app/models/` | Guide path for `cnn_model.pth` (weights gitignored) |
 | `backend/src/cifar_cnn/` | Serving: `api` (FastAPI) and `inference` (ONNX runtime, model bundle) |
+| `backend/configs/serve/` | API runtime config (dev, prod) |
+| `backend/models/bundles/` | Signed, versioned model bundles baked into the serving image |
+| `backend/scripts/` | Release and security tooling (docker build, SCA gate, DAST target, release verification) |
+| `backend/tests/` | `unit` (bundle, ONNX, envelope, SCA), `contract`, `e2e`, `security`, `integration` (Argo CD, K8s policy), `terraform`, `release` |
 | `frontend/` | Reserved for a UI. No code yet; see `frontend/README.md` |
-| `configs/` | Typed configs by concern (`data`, `model`, `train`, `serve`) |
-| `scripts/` | Thin CLIs; no business logic |
-| `tests/` | `unit`, `integration`, `contract`, `security`, `e2e`, `fixtures` |
 | `docs/` | Governance, architecture, model cards, runbooks, evidence, implementation |
 | `deploy/` | Docker, Kustomize overlays, Argo CD |
 | `infra/terraform/` | Bootstrap + env stacks/modules |
-| `models/` | Guide path for `cnn_model.pth` (weights gitignored) |
-| `data/` | Local datasets; track manifests under `data/splits/` only |
+| `security/` | SCA allowlist |
 | `artifacts/` | Local run outputs (gitignored) |
-| `notebooks/` | Exploration only; never the production path |
 
 ## Rules
 
 - Dependencies point one way: `backend/` may import from `app/`; `app/` never imports `cifar_cnn.api` or `cifar_cnn.inference`.
 - Never add `__init__.py` to `app/src/cifar_cnn/` or `backend/src/cifar_cnn/`; that would break the namespace package.
-- Do not invent other top-level packages (no new top-level code folders, no flat modules at root).
-- Code trees (`app/`, `backend/`, `frontend/`, `tests/`, `.git/`, `.github/`) are never writable through training APIs
-  (`cifar_cnn.training.authz`). Keep that list in step with this table.
-- Guide baseline artifacts stay at `models/cnn_model.pth` for Phase 5 compliance.
+- `app/tests/` has no `__init__.py`; `backend/tests/` is a package (`tests.security.helpers`). Do not add `__init__.py` to `app/tests/`,
+  or the two test roots will collide on the `tests` package name.
+- Do not invent other top-level code folders and do not add flat modules at the repo root.
+- Run everything from the repo root; relative paths in configs and scripts (`app/configs/...`, `app/data/...`) assume that.
+- Code trees are never writable through training APIs (`cifar_cnn.training.authz.BLOCKED_PREFIXES`): the `src`, `tests`, `scripts` and
+  `configs` subtrees of `app/` and `backend/`, plus `frontend/`, `deploy/`, `infra/`, `.git/` and `.github/`. Only the `release` identity
+  may write `app/models/` and `backend/models/`. Keep that list in step with this table.
+- Guide baseline artifacts stay at `app/models/cnn_model.pth` for Phase 5 compliance.
 - Secrets never enter git; use `.env.example` templates only.
 - Prefer edits inside the phase card's Allowed paths.
 - Keep training code out of the final serving image unless explicitly required.
