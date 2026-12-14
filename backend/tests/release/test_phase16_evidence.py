@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[3]
-EVIDENCE = ROOT / "docs" / "evidence" / "release-e"
+EVIDENCE = ROOT / "backend" / "docs" / "evidence" / "release-e"
 
 REQUIRED = (
     "requirements_to_test_matrix.md",

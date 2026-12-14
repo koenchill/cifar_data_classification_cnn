@@ -143,7 +143,7 @@ def main() -> int:
     parser.add_argument(
         "--out",
         type=Path,
-        default=REPO / "docs" / "evidence" / "release-c" / "phase-12-capacity.json",
+        default=REPO / "backend" / "docs" / "evidence" / "release-c" / "phase-12-capacity.json",
     )
     args = parser.parse_args()
 
@@ -154,7 +154,7 @@ def main() -> int:
         metrics = measure_live(args.base_url.rstrip("/"), args.token, args.iterations)
         mode = "live"
     else:
-        work = REPO / "artifacts" / "capacity_smoke"
+        work = REPO / "app" / "artifacts" / "capacity_smoke"
         work.mkdir(parents=True, exist_ok=True)
         metrics = measure_inprocess(args.iterations, work)
 

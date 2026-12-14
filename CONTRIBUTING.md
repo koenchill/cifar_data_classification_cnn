@@ -20,7 +20,7 @@ feature/<phase>-<short-topic>  →  PR  →  dev  →  PR  →  main
 1. **One concern per PR** — ideally one phase card, or a tightly related subset.
 2. **No direct commits to `main`.** Direct commits to `dev` are discouraged; use a PR even for solo work so CI and the template run.
 3. **Rebase or merge from `dev` before review** so CI reflects current integration.
-4. **Do not bundle** guide-baseline changes with infra/GitOps/security refactors unless inseparable.
+4. **Do not bundle** guide-baseline changes with backend/infra/GitOps/security refactors unless inseparable.
 5. **Never commit secrets**, `.env`, tfstate, model weights, or raw CIFAR downloads.
 
 ## Before opening a PR
@@ -35,7 +35,7 @@ pytest -q
 ```
 
 - Confirm the phase card **Allowed paths** were respected.
-- Link the phase card and update `docs/implementation/STATUS.md` if the phase completes.
+- Link the phase card and update `backend/docs/implementation/STATUS.md` if the phase completes.
 - Keep PR CI free of full CIFAR-10 training jobs.
 
 ## PR title
@@ -66,7 +66,7 @@ Include:
 | Change touches | Reviewer focus |
 |---|---|
 | `app/src/cifar_cnn/data`, splits, guide baseline | Guide contract + leakage |
-| `infra/`, `deploy/`, `.github/` | CODEOWNERS; least privilege; no secrets |
+| `backend/infra/`, `backend/deploy/`, `.github/` | CODEOWNERS; least privilege; no secrets |
 | Model/training | Repro, metrics honesty, intended-use claims |
 | Docs/governance only | Claim language; RACI/risk consistency |
 
@@ -90,4 +90,4 @@ Include:
 - Expand PR scope mid-review (“while I’m here”)  
 - Claim NIST certification or real-world safety from CIFAR accuracy  
 
-See also: `docs/governance/branch_protection.md`, `docs/governance/pr_best_practices.md`, `docs/governance/secure_development_checklist.md`.
+See also: `backend/docs/governance/branch_protection.md`, `backend/docs/governance/pr_best_practices.md`, `backend/docs/governance/secure_development_checklist.md`.

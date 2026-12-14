@@ -10,7 +10,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT_DIR = ROOT / "docs" / "evidence" / "release-e"
+OUT_DIR = ROOT / "backend" / "docs" / "evidence" / "release-e"
 SUMMARY_JSON = OUT_DIR / "verification_results.json"
 JUNIT_XML = OUT_DIR / "verification_junit.xml"
 

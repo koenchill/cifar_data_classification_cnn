@@ -138,8 +138,8 @@ def main() -> None:
             epochs=3 if args.epochs <= 0 else args.epochs,
             smoke_max_batches=2,
             log_every_n_batches=1,
-            artifact_dir="artifacts/controlled_smoke"
-            if cfg.artifact_dir == "artifacts/controlled"
+            artifact_dir="app/artifacts/controlled_smoke"
+            if cfg.artifact_dir == "app/artifacts/controlled"
             else f"{cfg.artifact_dir}_smoke",
             run_id=f"{cfg.run_id}-smoke",
             early_stop_patience=5,

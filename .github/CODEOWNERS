@@ -4,7 +4,7 @@
 * @koenchill
 
 /.github/ @koenchill
-/deploy/ @koenchill
-/infra/ @koenchill
-/docs/governance/ @koenchill
-/docs/architecture/ @koenchill
+/backend/deploy/ @koenchill
+/backend/infra/ @koenchill
+/backend/docs/governance/ @koenchill
+/backend/docs/architecture/ @koenchill

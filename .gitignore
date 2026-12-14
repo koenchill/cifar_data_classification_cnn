@@ -28,8 +28,8 @@ app/data/processed/*
 !app/data/processed/.gitkeep
 app/data/cifar-10-*
 app/data/*.tar.gz
-artifacts/*
-!artifacts/.gitkeep
+app/artifacts/*
+!app/artifacts/.gitkeep
 models/*.pth
 models/*.onnx
 models/*.pt

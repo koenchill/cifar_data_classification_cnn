@@ -1,4 +1,4 @@
-"""Shared helpers for API security/contract/e2e tests."""
+"""Shared helpers for API backend/security/contract/e2e tests."""
 
 from __future__ import annotations
 

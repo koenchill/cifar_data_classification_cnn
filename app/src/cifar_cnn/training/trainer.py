@@ -28,7 +28,7 @@ class TrainConfig:
     device: str = "cpu"
     log_every_n_batches: int = 100
     smoke_max_batches: int | None = None
-    artifact_dir: str = "artifacts/baseline"
+    artifact_dir: str = "app/artifacts/baseline"
 
 
 @dataclass

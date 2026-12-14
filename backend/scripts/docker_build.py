@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the hardened API image using deploy/docker/dockerignore at repo root."""
+"""Build the hardened API image using backend/deploy/docker/dockerignore at repo root."""
 
 from __future__ import annotations
 
@@ -10,8 +10,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-DOCKERFILE = ROOT / "deploy" / "docker" / "Dockerfile"
-IGNORE_SRC = ROOT / "deploy" / "docker" / "dockerignore"
+DOCKERFILE = ROOT / "backend" / "deploy" / "docker" / "Dockerfile"
+IGNORE_SRC = ROOT / "backend" / "deploy" / "docker" / "dockerignore"
 IGNORE_DST = ROOT / ".dockerignore"
 
 
@@ -30,7 +30,7 @@ def main() -> int:
         shutil.copyfile(IGNORE_SRC, IGNORE_DST)
         created = True
     else:
-        # Prefer deploy/docker source of truth for this build.
+        # Prefer backend/deploy/docker source of truth for this build.
         shutil.copyfile(IGNORE_SRC, IGNORE_DST)
 
     cmd = [

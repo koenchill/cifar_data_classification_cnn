@@ -63,7 +63,7 @@ jobs:
           DIGEST: ${{ inputs.digest }}
         run: |
           set -euo pipefail
-          python deploy/argocd/scripts/propose_digest_promotion.py \
+          python backend/deploy/argocd/scripts/propose_digest_promotion.py \
             --digest "$DIGEST" --env staging --env dev
 
       - name: Open staging promotion PR
@@ -78,8 +78,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$branch"
-          git add deploy/kustomize/overlays/staging/kustomization.yaml \
-                  deploy/kustomize/overlays/dev/kustomization.yaml
+          git add backend/deploy/kustomize/overlays/staging/kustomization.yaml \
+                  backend/deploy/kustomize/overlays/dev/kustomization.yaml
           git commit -m "chore(gitops): promote api digest to staging"
           git push -u origin HEAD
           gh pr create --base dev --head "$branch" \
@@ -97,7 +97,7 @@ jobs:
         if: ${{ inputs.dry_run }}
         run: |
           echo "Dry-run complete — overlays updated locally in the job workspace only."
-          git diff -- deploy/kustomize/overlays/
+          git diff -- backend/deploy/kustomize/overlays/
 
   promote-prod:
     if: inputs.target == 'prod'
@@ -114,7 +114,7 @@ jobs:
           DIGEST: ${{ inputs.digest }}
         run: |
           set -euo pipefail
-          python deploy/argocd/scripts/propose_digest_promotion.py \
+          python backend/deploy/argocd/scripts/propose_digest_promotion.py \
             --digest "$DIGEST" --env prod
 
       - name: Open prod promotion PR
@@ -129,7 +129,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$branch"
-          git add deploy/kustomize/overlays/prod/kustomization.yaml
+          git add backend/deploy/kustomize/overlays/prod/kustomization.yaml
           git commit -m "chore(gitops): promote api digest to prod"
           git push -u origin HEAD
           gh pr create --base dev --head "$branch" \
@@ -148,4 +148,4 @@ jobs:
         if: ${{ inputs.dry_run }}
         run: |
           echo "Dry-run complete — prod overlay updated in job workspace only."
-          git diff -- deploy/kustomize/overlays/prod/
+          git diff -- backend/deploy/kustomize/overlays/prod/

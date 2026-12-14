@@ -12,7 +12,7 @@ batch_size: 64
 seed: 42
 device: cpu
 log_every_n_batches: 100
-artifact_dir: artifacts/improved_resume
+artifact_dir: app/artifacts/improved_resume
 early_stop_patience: 5
 early_stop_min_delta: 0.0001
 scheduler: step
@@ -25,4 +25,4 @@ data_root: ./data
 split_manifest: app/data/splits/split_manifest.json
 export_state_dict: model_best.pth
 smoke_max_batches: null
-resume_from: artifacts/improved_full/checkpoint_best.pt
+resume_from: app/artifacts/improved_full/checkpoint_best.pt

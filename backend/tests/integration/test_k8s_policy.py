@@ -10,7 +10,7 @@ import pytest
 import yaml
 
 ROOT = Path(__file__).resolve().parents[3]
-STAGING = ROOT / "deploy" / "kustomize" / "overlays" / "staging"
+STAGING = ROOT / "backend" / "deploy" / "kustomize" / "overlays" / "staging"
 
 
 def _render(overlay: Path) -> list[dict[str, Any]]:

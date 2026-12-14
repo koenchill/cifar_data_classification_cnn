@@ -18,7 +18,8 @@ Enterprise-ready CIFAR-10 CNN project: guide-compliant ML baseline first, then p
 │   ├── tests/                # unit (ML) | integration (baseline eval, champion selection)
 │   ├── notebooks/            # Exploration only (never production path)
 │   ├── data/                 # Local datasets + split manifests (raw ignored)
-│   └── models/               # Guide path: app/models/cnn_model.pth (weights ignored)
+│   ├── models/               # Guide path: app/models/cnn_model.pth (weights ignored)
+│   └── artifacts/            # Local run outputs (ignored)
 ├── backend/                  # Serving: FastAPI service boundary and inference runtime
 │   ├── src/cifar_cnn/        # namespace package, portion 2 of 2
 │   │   ├── api/              # FastAPI service boundary
@@ -26,25 +27,27 @@ Enterprise-ready CIFAR-10 CNN project: guide-compliant ML baseline first, then p
 │   ├── configs/serve/        # API runtime config (dev / prod)
 │   ├── models/bundles/       # Signed, versioned model bundles served by the API
 │   ├── scripts/              # Release and security tooling: docker build, SCA gate, DAST target
-│   └── tests/                # unit (bundle, ONNX, envelope) | contract | e2e | security | integration | terraform | release
+│   ├── tests/                # unit (bundle, ONNX, envelope) | contract | e2e | security | integration | terraform | release
+│   ├── security/             # SCA allowlist
+│   ├── docs/
+│   │   ├── governance/       # AI RMF, RACI, risk, Zero Trust
+│   │   ├── architecture/     # System context, threat model
+│   │   ├── model_cards/      # Baseline / champion cards
+│   │   ├── runbooks/         # Ops / incident / rollback
+│   │   ├── evidence/         # Release evidence packs
+│   │   └── implementation/   # Cursor-executable phase plan
+│   ├── deploy/
+│   │   ├── docker/           # Hardened image definition
+│   │   ├── kustomize/        # K8s base + env overlays
+│   │   └── argocd/           # AppProjects / Applications
+│   └── infra/terraform/      # Bootstrap + env stacks / modules
 ├── frontend/                 # Reserved for a UI; none exists yet (see frontend/README.md)
-├── artifacts/                # Local run outputs / evidence (ignored)
-├── security/                 # SCA allowlist
-├── docs/
-│   ├── governance/           # AI RMF, RACI, risk, Zero Trust
-│   ├── architecture/         # System context, threat model
-│   ├── model_cards/          # Baseline / champion cards
-│   ├── runbooks/             # Ops / incident / rollback
-│   ├── evidence/             # Release evidence packs
-│   └── implementation/       # Cursor-executable phase plan
-├── deploy/
-│   ├── docker/               # Hardened image definition
-│   ├── kustomize/            # K8s base + env overlays
-│   └── argocd/               # AppProjects / Applications
-├── infra/terraform/          # Bootstrap + env stacks / modules
-├── .github/                  # Workflows, CODEOWNERS, templates
+├── .github/                  # Workflows, CODEOWNERS, templates (must stay at the repo root)
 └── .cursor/rules/            # Agent structure + phase execution rules
 ```
+
+Only `app/`, `backend/` and `frontend/` are project folders. The root otherwise holds files that tools require there (`pyproject.toml`,
+`requirements.lock`, `Makefile`, `README.md`, `.github/`, `.gitignore`, `.pre-commit-config.yaml`).
 
 `cifar_cnn` is a single installable package (one `pyproject.toml`, one lockfile, one image) split across `app/src` and `backend/src`
 as a [PEP 420 namespace package](https://peps.python.org/pep-0420/), so imports are unchanged (`cifar_cnn.models`, `cifar_cnn.api`).
@@ -71,23 +74,23 @@ Pinned dependencies live in `pyproject.toml`; freeze with `make lock` → `requi
 
 Baseline ML must match the course guide exactly. Traceability matrix:
 
-- [`docs/implementation/GUIDE_TRACEABILITY.md`](docs/implementation/GUIDE_TRACEABILITY.md)
-- Source text: [`docs/evidence/release-a/student_guide.md`](docs/evidence/release-a/student_guide.md)
+- [`backend/docs/implementation/GUIDE_TRACEABILITY.md`](backend/docs/implementation/GUIDE_TRACEABILITY.md)
+- Source text: [`backend/docs/evidence/release-a/student_guide.md`](backend/docs/evidence/release-a/student_guide.md)
 
 ## How to execute phases with Cursor
 
-1. Open [`docs/implementation/CURSOR_EXECUTION_PLAN.md`](docs/implementation/CURSOR_EXECUTION_PLAN.md).
-2. Run **one phase at a time** from `docs/implementation/phases/`.
+1. Open [`backend/docs/implementation/CURSOR_EXECUTION_PLAN.md`](backend/docs/implementation/CURSOR_EXECUTION_PLAN.md).
+2. Run **one phase at a time** from `backend/docs/implementation/phases/`.
 3. For Phases 1–5, close every applicable row in `GUIDE_TRACEABILITY.md`.
 4. Do not start a phase until its **Depends** and prior **Exit gate** are satisfied.
-5. Attach evidence under `docs/evidence/release-*` as listed on the phase card.
+5. Attach evidence under `backend/docs/evidence/release-*` as listed on the phase card.
 6. Land work via PR best practices in [`CONTRIBUTING.md`](CONTRIBUTING.md) (`feature/*` → `dev` → `main`).
 
 ## AWS architecture
 
-The enterprise delivery path (see [system context](docs/architecture/system_context.md)). Everything in the AWS account is declared in
-[`infra/terraform/`](infra/terraform/README.md); the cluster contents come from the Kustomize overlays in
-[`deploy/kustomize/`](deploy/kustomize/) and are synced by Argo CD from [`deploy/argocd/`](deploy/argocd/). CI authenticates to AWS with
+The enterprise delivery path (see [system context](backend/docs/architecture/system_context.md)). Everything in the AWS account is declared in
+[`backend/infra/terraform/`](backend/infra/terraform/README.md); the cluster contents come from the Kustomize overlays in
+[`backend/deploy/kustomize/`](backend/deploy/kustomize/) and are synced by Argo CD from [`backend/deploy/argocd/`](backend/deploy/argocd/). CI authenticates to AWS with
 GitHub OIDC, so there are no long-lived AWS keys.
 
 ```mermaid

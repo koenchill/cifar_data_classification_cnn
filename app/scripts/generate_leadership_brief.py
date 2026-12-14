@@ -25,16 +25,16 @@ def _fmt3(x: float) -> str:
 
 
 def main() -> Path:
-    out = Path("docs/evidence/leadership_brief_cifar_cnn_revD.docx")
+    out = Path("backend/docs/evidence/leadership_brief_cifar_cnn_revD.docx")
     out.parent.mkdir(parents=True, exist_ok=True)
 
-    baseline = _load_summary("artifacts/baseline_rigorous/summary.json")
-    improved = _load_summary("artifacts/improved_full_rigorous_latest/summary.json")
-    boost = _load_summary("artifacts/improved_boost_rigorous/summary.json")
-    boost_tta = _load_summary("artifacts/improved_boost_rigorous_tta/summary.json")
+    baseline = _load_summary("app/artifacts/baseline_rigorous/summary.json")
+    improved = _load_summary("app/artifacts/improved_full_rigorous_latest/summary.json")
+    boost = _load_summary("app/artifacts/improved_boost_rigorous/summary.json")
+    boost_tta = _load_summary("app/artifacts/improved_boost_rigorous_tta/summary.json")
 
-    transfer_summary_path = Path("artifacts/transfer_rigorous/summary.json")
-    transfer_tta_path = Path("artifacts/transfer_rigorous_tta/summary.json")
+    transfer_summary_path = Path("app/artifacts/transfer_rigorous/summary.json")
+    transfer_tta_path = Path("app/artifacts/transfer_rigorous_tta/summary.json")
     if transfer_tta_path.is_file():
         transfer = _load_summary(str(transfer_tta_path))
     elif transfer_summary_path.is_file():
@@ -272,8 +272,8 @@ def main() -> Path:
     if transfer is None:
         add_bullet(
             "ResNet metrics: not yet available on the workstation. "
-            "artifacts/transfer_live/model_best.pth and "
-            "artifacts/transfer_rigorous/summary.json were not present at brief "
+            "app/artifacts/transfer_live/model_best.pth and "
+            "app/artifacts/transfer_rigorous/summary.json were not present at brief "
             "generation. Colab must finish training and the .pth weights "
             "(not the .ipynb) must be downloaded before Rev E can publish "
             "transfer P/R/F1/ROC."
@@ -337,10 +337,10 @@ def main() -> Path:
     footer.paragraph_format.space_before = Pt(18)
     fr = footer.add_run(
         "Document owner: Model / Platform Engineering  ·  Distribution: Technical "
-        "Leadership  ·  Metrics sources: artifacts/baseline_rigorous, "
-        "artifacts/improved_full_rigorous_latest, "
-        "artifacts/improved_boost_rigorous, "
-        "artifacts/improved_boost_rigorous_tta  ·  "
+        "Leadership  ·  Metrics sources: app/artifacts/baseline_rigorous, "
+        "app/artifacts/improved_full_rigorous_latest, "
+        "app/artifacts/improved_boost_rigorous, "
+        "app/artifacts/improved_boost_rigorous_tta  ·  "
         "Branch: feature/live-rigorous-metrics-roc"
     )
     fr.font.size = Pt(9)

@@ -9,6 +9,6 @@ seed: 42
 device: cpu
 log_every_n_batches: 100
 data_config: app/configs/data/baseline.yaml
-artifact_dir: artifacts/baseline
+artifact_dir: app/artifacts/baseline
 # Full 10-epoch CIFAR run is offline; PR/smoke uses limited batches.
 smoke_max_batches: null

@@ -11,10 +11,12 @@ import pytest
 import yaml
 
 ROOT = Path(__file__).resolve().parents[3]
-ARGOCD = ROOT / "deploy" / "argocd"
+ARGOCD = ROOT / "backend" / "deploy" / "argocd"
 PROMOTE_WF = ROOT / ".github" / "workflows" / "gitops-promote.yml"
 PROMOTE_SCRIPT = ARGOCD / "scripts" / "propose_digest_promotion.py"
-PROD_OVERLAY = ROOT / "deploy" / "kustomize" / "overlays" / "prod" / "kustomization.yaml"
+PROD_OVERLAY = (
+    ROOT / "backend" / "deploy" / "kustomize" / "overlays" / "prod" / "kustomization.yaml"
+)
 
 
 def _load_docs(path: Path) -> list[dict[str, Any]]:
@@ -67,7 +69,7 @@ def test_applications_prune_self_heal_and_isolation(argocd_docs: list[dict[str, 
     assert set(apps) >= {"cifar-cnn-dev", "cifar-cnn-staging", "cifar-cnn-prod"}
     for app in apps.values():
         assert app["spec"]["project"] == "cifar-cnn"
-        assert app["spec"]["source"]["path"].startswith("deploy/kustomize/overlays/")
+        assert app["spec"]["source"]["path"].startswith("backend/deploy/kustomize/overlays/")
         auto = app["spec"]["syncPolicy"]["automated"]
         assert auto["prune"] is True
         assert auto["selfHeal"] is True
@@ -152,7 +154,9 @@ def test_digest_promotion_script_updates_overlay(tmp_path: Path) -> None:
 
 
 def test_rollback_is_git_revert_not_ci_apply() -> None:
-    runbook = (ROOT / "docs" / "runbooks" / "gitops-rollback.md").read_text(encoding="utf-8")
+    runbook = (ROOT / "backend" / "docs" / "runbooks" / "gitops-rollback.md").read_text(
+        encoding="utf-8"
+    )
     lower = runbook.lower()
     assert "git revert" in lower or "reverts the promotion" in lower
     assert "not" in lower and "kubectl apply" in lower
