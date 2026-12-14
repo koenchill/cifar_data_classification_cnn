@@ -3,12 +3,13 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Any, cast
+from typing import Any
 
 import jwt
 from fastapi import Depends, HTTPException, Request, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from jwt import PyJWKClient
+from jwt.types import Options
 
 from cifar_cnn.api.config import Settings, get_settings
 
@@ -51,36 +52,30 @@ def _scopes_from_claims(claims: dict[str, Any]) -> frozenset[str]:
 
 
 def decode_token(token: str, settings: Settings) -> dict[str, Any]:
-    options = {
+    options: Options = {
         "require": ["exp", "iss", "aud", "sub"],
         "verify_aud": True,
         "verify_iss": True,
         "verify_exp": True,
     }
     if settings.oidc_mode == "static":
-        return cast(
-            dict[str, Any],
-            jwt.decode(
-                token,
-                settings.oidc_hs256_secret,
-                algorithms=["HS256"],
-                audience=settings.oidc_audience,
-                issuer=settings.oidc_issuer,
-                options=options,
-            ),
-        )
-    jwks_client = PyJWKClient(settings.oidc_jwks_url, cache_keys=True)
-    signing_key = jwks_client.get_signing_key_from_jwt(token)
-    return cast(
-        dict[str, Any],
-        jwt.decode(
+        return jwt.decode(
             token,
-            signing_key.key,
-            algorithms=["RS256"],
+            settings.oidc_hs256_secret,
+            algorithms=["HS256"],
             audience=settings.oidc_audience,
             issuer=settings.oidc_issuer,
             options=options,
-        ),
+        )
+    jwks_client = PyJWKClient(settings.oidc_jwks_url, cache_keys=True)
+    signing_key = jwks_client.get_signing_key_from_jwt(token)
+    return jwt.decode(
+        token,
+        signing_key.key,
+        algorithms=["RS256"],
+        audience=settings.oidc_audience,
+        issuer=settings.oidc_issuer,
+        options=options,
     )
 
 
