@@ -18,7 +18,7 @@ Make Git the desired-state source and Argo CD the only routine reconciler.
 - `.github/workflows/`
 - `docs/runbooks/`
 - `docs/evidence/release-d/`
-- `tests/`
+- `backend/tests/`
 
 ## Forbidden
 

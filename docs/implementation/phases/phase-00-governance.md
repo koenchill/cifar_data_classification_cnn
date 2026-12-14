@@ -21,7 +21,7 @@ Establish decision rights, intended use, risk boundaries, and control traceabili
 
 ## Forbidden
 
-- app/ backend/ frontend/ tests/ deploy/ infra/ configs/ models/ application code
+- app/ backend/ frontend/ deploy/ infra/ application code (including their configs, models, tests)
 - Changing application or ML code before Phase 2
 
 ## Workstreams

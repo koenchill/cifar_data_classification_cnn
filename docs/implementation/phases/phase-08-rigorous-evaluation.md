@@ -14,8 +14,8 @@ Expand AI RMF Measure evidence beyond headline accuracy.
 ## Allowed paths
 
 - `app/src/cifar_cnn/evaluation/`
-- `scripts/`
-- `tests/`
+- `app/scripts/`
+- `app/tests/`
 - `artifacts/`
 - `docs/model_cards/`
 - `docs/evidence/release-b/`
@@ -57,7 +57,7 @@ Expand AI RMF Measure evidence beyond headline accuracy.
 ## Verify
 
 ```text
-pytest -q tests/unit -k metrics_fixtures
+pytest -q app/tests/unit -k metrics_fixtures
 ```
 
 ## Cursor prompt (copy)

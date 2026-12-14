@@ -15,10 +15,10 @@ Train with the guide’s `CrossEntropyLoss`, `Adam(lr=0.001)`, 10 epochs, and **
 ## Allowed paths
 
 - `app/src/cifar_cnn/training/`
-- `scripts/`
-- `configs/train/`
-- `tests/unit/`
-- `tests/integration/`
+- `app/scripts/`
+- `app/configs/train/`
+- `app/tests/unit/`
+- `app/tests/integration/`
 - `artifacts/`
 - `docs/evidence/release-a/`
 - `docs/implementation/GUIDE_TRACEABILITY.md`
@@ -56,8 +56,8 @@ Train with the guide’s `CrossEntropyLoss`, `Adam(lr=0.001)`, 10 epochs, and **
 
 ## Deliverables
 
-- Trainer + CLI (`scripts/train.py` or package entry)
-- `configs/train/baseline.yaml` (epochs=10, lr=0.001, Adam, CrossEntropy)
+- Trainer + CLI (`app/scripts/train.py` or package entry)
+- `app/configs/train/baseline.yaml` (epochs=10, lr=0.001, Adam, CrossEntropy)
 - Baseline run record + loss histories + checkpoints under `artifacts/`
 - Note on guide loss-print defect
 - Updated `GUIDE_TRACEABILITY.md` Steps 3–4
@@ -73,8 +73,8 @@ Train with the guide’s `CrossEntropyLoss`, `Adam(lr=0.001)`, 10 epochs, and **
 ## Verify
 
 ```text
-pytest -q tests/unit -k "trainer_step or running_loss"
-python scripts/train.py --config configs/train/baseline.yaml --smoke
+pytest -q app/tests/unit -k "trainer_step or running_loss"
+python app/scripts/train.py --config app/configs/train/baseline.yaml --smoke
 ```
 
 ## Cursor prompt (copy)

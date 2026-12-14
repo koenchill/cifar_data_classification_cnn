@@ -25,8 +25,8 @@
 ## Integrity ops
 
 ```text
-verify_bundle("models/bundles/simple_cnn-1.0.1")
-rollback_bundle("models/bundles", "simple_cnn-1.0.0")
+verify_bundle("backend/models/bundles/simple_cnn-1.0.1")
+rollback_bundle("backend/models/bundles", "simple_cnn-1.0.0")
 ```
 
 Production signing must replace the HMAC key with a managed secret / cosign (Release C+).

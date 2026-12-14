@@ -13,10 +13,10 @@ Execute the complete test strategy and attach evidence to the release candidate.
 
 ## Allowed paths
 
-- `tests/`
+- `app/tests/` and `backend/tests/`
 - `docs/evidence/release-e/`
 - `docs/governance/`
-- `scripts/`
+- `backend/scripts/`
 
 ## Forbidden
 
