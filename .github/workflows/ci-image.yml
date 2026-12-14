@@ -8,7 +8,7 @@ name: ci-image
 on:
   pull_request:
     paths:
-      - "deploy/docker/**"
+      - "backend/deploy/docker/**"
       - "backend/src/cifar_cnn/api/**"
       - "backend/src/cifar_cnn/inference/**"
       - "backend/models/bundles/**"
@@ -18,7 +18,7 @@ on:
   push:
     branches: [dev, main]
     paths:
-      - "deploy/docker/**"
+      - "backend/deploy/docker/**"
       - "backend/src/cifar_cnn/api/**"
       - "backend/src/cifar_cnn/inference/**"
       - "backend/models/bundles/**"
@@ -48,7 +48,7 @@ jobs:
       - name: Hadolint
         uses: hadolint/hadolint-action@54c9adbab1582c2ef04b2016b760714a4bfde3cf # v3.1.0
         with:
-          dockerfile: deploy/docker/Dockerfile
+          dockerfile: backend/deploy/docker/Dockerfile
           failure-threshold: warning
 
   build-scan:
@@ -64,8 +64,8 @@ jobs:
       - name: Checkout
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
 
-      - name: Materialize root dockerignore from deploy/docker
-        run: cp deploy/docker/dockerignore .dockerignore
+      - name: Materialize root dockerignore from backend/deploy/docker
+        run: cp backend/deploy/docker/dockerignore .dockerignore
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@b5ca514318bd6ebac0fb2aedd5d36ec1b5c232a2 # v3.10.0
@@ -95,7 +95,7 @@ jobs:
         uses: docker/build-push-action@471d1dc4e07e5cdedd4c2171150001c434f0b7a4 # v6.15.0
         with:
           context: .
-          file: deploy/docker/Dockerfile
+          file: backend/deploy/docker/Dockerfile
           push: false
           load: true
           tags: ${{ env.LOCAL_TAG }}
@@ -111,7 +111,7 @@ jobs:
         uses: docker/build-push-action@471d1dc4e07e5cdedd4c2171150001c434f0b7a4 # v6.15.0
         with:
           context: .
-          file: deploy/docker/Dockerfile
+          file: backend/deploy/docker/Dockerfile
           push: true
           load: false
           tags: ${{ steps.meta.outputs.tags }}
@@ -146,8 +146,8 @@ jobs:
       - name: Write digest evidence
         if: github.event_name != 'pull_request'
         run: |
-          mkdir -p docs/evidence/release-c
-          cat > docs/evidence/release-c/phase-12-image-digest.txt <<EOF
+          mkdir -p backend/docs/evidence/release-c
+          cat > backend/docs/evidence/release-c/phase-12-image-digest.txt <<EOF
           image=${IMAGE_NAME}
           digest=${{ steps.build.outputs.digest }}
           git_sha=${GITHUB_SHA}
@@ -160,7 +160,7 @@ jobs:
         with:
           image: ${{ env.IMAGE_NAME }}@${{ steps.build.outputs.digest }}
           format: cyclonedx-json
-          output-file: docs/evidence/release-c/phase-12-image-sbom.cdx.json
+          output-file: backend/docs/evidence/release-c/phase-12-image-sbom.cdx.json
           upload-artifact: true
 
       - name: Install cosign
@@ -178,4 +178,4 @@ jobs:
         uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08 # v4.6.0
         with:
           name: phase-12-image-digest
-          path: docs/evidence/release-c/phase-12-image-digest.txt
+          path: backend/docs/evidence/release-c/phase-12-image-digest.txt

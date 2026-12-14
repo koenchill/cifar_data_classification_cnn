@@ -13,7 +13,7 @@ batch_size: 64
 seed: 42
 device: cpu
 log_every_n_batches: 50
-artifact_dir: artifacts/transfer_stage1
+artifact_dir: app/artifacts/transfer_stage1
 early_stop_patience: 4
 early_stop_min_delta: 0.0001
 scheduler: step

@@ -9,8 +9,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-DOCKERFILE = ROOT / "deploy" / "docker" / "Dockerfile"
-COMPOSE = ROOT / "deploy" / "docker" / "compose.yaml"
+DOCKERFILE = ROOT / "backend" / "deploy" / "docker" / "Dockerfile"
+COMPOSE = ROOT / "backend" / "deploy" / "docker" / "compose.yaml"
 
 
 def check_dockerfile(text: str) -> list[str]:

@@ -138,13 +138,13 @@ def markdown_to_docx(md_path: Path, out_path: Path, title: str) -> Path:
 def main() -> None:
     root = Path(__file__).resolve().parents[2]
     h = markdown_to_docx(
-        root / "docs/governance/app_owner_handover.md",
-        root / "docs/evidence/app_owner_handover.docx",
+        root / "backend/docs/governance/app_owner_handover.md",
+        root / "backend/docs/evidence/app_owner_handover.docx",
         "App Owner Handover — CIFAR-10 CNN Platform",
     )
     t = markdown_to_docx(
-        root / "docs/architecture/technical_design_document.md",
-        root / "docs/evidence/technical_design_document.docx",
+        root / "backend/docs/architecture/technical_design_document.md",
+        root / "backend/docs/evidence/technical_design_document.docx",
         "Technical Design Document — CIFAR-10 CNN Platform",
     )
     print(h)

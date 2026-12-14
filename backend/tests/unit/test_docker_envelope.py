@@ -19,18 +19,18 @@ def _load_verify_module():
 
 def test_dockerfile_hardening_markers() -> None:
     mod = _load_verify_module()
-    text = (ROOT / "deploy" / "docker" / "Dockerfile").read_text(encoding="utf-8")
+    text = (ROOT / "backend" / "deploy" / "docker" / "Dockerfile").read_text(encoding="utf-8")
     assert mod.check_dockerfile(text) == []
 
 
 def test_compose_security_envelope() -> None:
     mod = _load_verify_module()
-    text = (ROOT / "deploy" / "docker" / "compose.yaml").read_text(encoding="utf-8")
+    text = (ROOT / "backend" / "deploy" / "docker" / "compose.yaml").read_text(encoding="utf-8")
     assert mod.check_compose(text) == []
 
 
 def test_dockerignore_excludes_dataset_and_training() -> None:
-    text = (ROOT / "deploy" / "docker" / "dockerignore").read_text(encoding="utf-8")
+    text = (ROOT / "backend" / "deploy" / "docker" / "dockerignore").read_text(encoding="utf-8")
     assert "data" in text
     assert "artifacts" in text
     assert "scripts" in text

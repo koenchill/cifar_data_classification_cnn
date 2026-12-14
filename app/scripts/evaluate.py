@@ -54,14 +54,14 @@ def main() -> None:
         action="store_true",
         help="FakeCIFAR10 + short train; still evaluates full 10k test split",
     )
-    parser.add_argument("--artifact-dir", default="artifacts/baseline_eval")
+    parser.add_argument("--artifact-dir", default="app/artifacts/baseline_eval")
     parser.add_argument(
         "--gallery-path",
-        default="docs/evidence/release-a/baseline_gallery.png",
+        default="backend/docs/evidence/release-a/baseline_gallery.png",
     )
     parser.add_argument(
         "--metrics-path",
-        default="docs/evidence/release-a/baseline_metrics.json",
+        default="backend/docs/evidence/release-a/baseline_metrics.json",
     )
     parser.add_argument("--skip-save", action="store_true")
     args = parser.parse_args()

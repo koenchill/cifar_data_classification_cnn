@@ -92,9 +92,9 @@ def test_train_augment_includes_cutout_when_enabled() -> None:
 
 def test_unauthorized_mutation_denied(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.chdir(tmp_path)
-    (tmp_path / "artifacts").mkdir()
+    (tmp_path / "app" / "artifacts").mkdir(parents=True)
     (tmp_path / "app" / "models").mkdir(parents=True)
-    assert_artifact_write_allowed("artifacts/run/x.pt", identity="training", cwd=tmp_path)
+    assert_artifact_write_allowed("app/artifacts/run/x.pt", identity="training", cwd=tmp_path)
     with pytest.raises(ArtifactWriteDenied):
         assert_artifact_write_allowed("app/models/cnn_model.pth", identity="training", cwd=tmp_path)
     with pytest.raises(ArtifactWriteDenied):
@@ -116,7 +116,9 @@ def test_unauthorized_mutation_denied(tmp_path: Path, monkeypatch: pytest.Monkey
         "frontend/index.html",
         "src/cifar_cnn/x.py",
         "tests/unit/test_x.py",
-        "deploy/docker/Dockerfile",
+        "backend/deploy/docker/Dockerfile",
+        "backend/infra/terraform/envs/prod/main.tf",
+        "backend/security/sca-allowlist.txt",
         ".github/workflows/ci-pr.yml",
     ],
 )
@@ -145,7 +147,7 @@ def test_only_release_identity_may_write_models(
 
 
 def test_atomic_checkpoint_replace(tmp_path: Path) -> None:
-    path = tmp_path / "artifacts" / "c.pt"
+    path = tmp_path / "app" / "artifacts" / "c.pt"
     path.parent.mkdir(parents=True)
     atomic_torch_save({"ok": 1}, path)
     assert path.is_file()
@@ -156,7 +158,7 @@ def test_checkpoint_resume_and_best_restore(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     monkeypatch.chdir(tmp_path)
-    art = tmp_path / "artifacts" / "ctrl"
+    art = tmp_path / "app" / "artifacts" / "ctrl"
     loader = _loader()
     cfg = ControlledTrainConfig(
         epochs=2,
@@ -214,7 +216,7 @@ def test_seeded_runs_match_within_tolerance(
             epochs=2,
             smoke_max_batches=3,
             log_every_n_batches=1,
-            artifact_dir=str(tmp_path / "artifacts" / run_id),
+            artifact_dir=str(tmp_path / "app" / "artifacts" / run_id),
             seed=123,
             scheduler="none",
             early_stop_patience=10,

@@ -19,7 +19,7 @@
 - [ ] Stays within the phase card **Allowed paths**
 - [ ] No guide-baseline behavior change **or** GUIDE_TRACEABILITY rows updated
 - [ ] Model/data/split impacting change called out for model + data owner review
-- [ ] `docs/implementation/STATUS.md` updated if a phase exits
+- [ ] `backend/docs/implementation/STATUS.md` updated if a phase exits
 
 ## Test plan
 

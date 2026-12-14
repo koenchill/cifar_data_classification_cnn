@@ -12,8 +12,8 @@ CPU fallback (slow):
 
 After completion:
   python app/scripts/evaluate_rigorous.py --live --model ResNet18CIFAR \\
-    --normalize imagenet --checkpoint artifacts/transfer_live/model_best.pth \\
-    --out-dir artifacts/transfer_rigorous --tta
+    --normalize imagenet --checkpoint app/artifacts/transfer_live/model_best.pth \\
+    --out-dir app/artifacts/transfer_rigorous --tta
 """
 
 from __future__ import annotations
@@ -157,7 +157,7 @@ def main() -> None:
     export2 = Path(cfg2.artifact_dir) / cfg2.export_state_dict
     save_state_dict(model, export2)
 
-    final = Path("artifacts/transfer_live/model_best.pth")
+    final = Path("app/artifacts/transfer_live/model_best.pth")
     final.parent.mkdir(parents=True, exist_ok=True)
     save_state_dict(model, final)
 
@@ -176,7 +176,7 @@ def main() -> None:
         "eval_hint": (
             "python app/scripts/evaluate_rigorous.py --live --model ResNet18CIFAR "
             f"--normalize imagenet --checkpoint {final} "
-            "--out-dir artifacts/transfer_rigorous --tta"
+            "--out-dir app/artifacts/transfer_rigorous --tta"
         ),
     }
     (Path(cfg2.artifact_dir) / "run_record.json").write_text(

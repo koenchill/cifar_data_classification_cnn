@@ -22,7 +22,7 @@ class ControlledTrainConfig:
     device: str = "cpu"
     log_every_n_batches: int = 100
     smoke_max_batches: int | None = None
-    artifact_dir: str = "artifacts/controlled"
+    artifact_dir: str = "app/artifacts/controlled"
     # Early stopping on validation loss (requires valloader).
     early_stop_patience: int = 3
     early_stop_min_delta: float = 1e-4

@@ -5,9 +5,10 @@ alwaysApply: true
 
 # Repository structure
 
-All project code and its data live in three roots: `app/` (ML), `backend/` (serving) and `frontend/` (reserved). Platform and governance
-folders (`deploy/`, `infra/`, `docs/`, `security/`, `.github/`) stay at the repo root. The installable package is `cifar_cnn`, a PEP 420
-namespace package split across `app/src/cifar_cnn/` and `backend/src/cifar_cnn/`.
+Everything lives in three project roots: `app/` (ML), `backend/` (serving, platform, governance) and `frontend/` (reserved). The repo root
+holds only files that tools require there (`pyproject.toml`, `requirements.lock`, `Makefile`, `README.md`, `.github/`, `.gitignore`,
+`.pre-commit-config.yaml`, `.cursor/`). The installable package is `cifar_cnn`, a PEP 420 namespace package split across
+`app/src/cifar_cnn/` and `backend/src/cifar_cnn/`.
 
 | Path | Purpose |
 |---|---|
@@ -24,11 +25,11 @@ namespace package split across `app/src/cifar_cnn/` and `backend/src/cifar_cnn/`
 | `backend/scripts/` | Release and security tooling (docker build, SCA gate, DAST target, release verification) |
 | `backend/tests/` | `unit` (bundle, ONNX, envelope, SCA), `contract`, `e2e`, `security`, `integration` (Argo CD, K8s policy), `terraform`, `release` |
 | `frontend/` | Reserved for a UI. No code yet; see `frontend/README.md` |
-| `docs/` | Governance, architecture, model cards, runbooks, evidence, implementation |
-| `deploy/` | Docker, Kustomize overlays, Argo CD |
-| `infra/terraform/` | Bootstrap + env stacks/modules |
-| `security/` | SCA allowlist |
-| `artifacts/` | Local run outputs (gitignored) |
+| `backend/deploy/` | Docker, Kustomize overlays, Argo CD |
+| `backend/infra/terraform/` | Bootstrap + env stacks/modules |
+| `backend/docs/` | Governance, architecture, model cards, runbooks, evidence, implementation |
+| `backend/security/` | SCA allowlist |
+| `app/artifacts/` | Local run outputs (gitignored) |
 
 ## Rules
 
@@ -39,7 +40,8 @@ namespace package split across `app/src/cifar_cnn/` and `backend/src/cifar_cnn/`
 - Do not invent other top-level code folders and do not add flat modules at the repo root.
 - Run everything from the repo root; relative paths in configs and scripts (`app/configs/...`, `app/data/...`) assume that.
 - Code trees are never writable through training APIs (`cifar_cnn.training.authz.BLOCKED_PREFIXES`): the `src`, `tests`, `scripts` and
-  `configs` subtrees of `app/` and `backend/`, plus `frontend/`, `deploy/`, `infra/`, `.git/` and `.github/`. Only the `release` identity
+  `configs` subtrees of `app/` and `backend/`, plus `frontend/`, `backend/deploy/`, `backend/infra/`, `backend/security/`, `.git/` and
+  `.github/`. Training and eval write `app/artifacts/` (eval also `backend/docs/evidence/`). Only the `release` identity
   may write `app/models/` and `backend/models/`. Keep that list in step with this table.
 - Guide baseline artifacts stay at `app/models/cnn_model.pth` for Phase 5 compliance.
 - Secrets never enter git; use `.env.example` templates only.

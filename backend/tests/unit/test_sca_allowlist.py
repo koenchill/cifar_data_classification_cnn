@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-ALLOWLIST = ROOT / "security" / "sca-allowlist.txt"
+ALLOWLIST = ROOT / "backend" / "security" / "sca-allowlist.txt"
 SCRIPT = ROOT / "backend" / "scripts" / "check_sca_allowlist.py"
 
 

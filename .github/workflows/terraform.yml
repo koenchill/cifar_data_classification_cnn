@@ -7,13 +7,13 @@ name: terraform
 on:
   pull_request:
     paths:
-      - "infra/terraform/**"
+      - "backend/infra/terraform/**"
       - ".github/workflows/terraform.yml"
       - "backend/tests/terraform/**"
   push:
     branches: [dev, main]
     paths:
-      - "infra/terraform/**"
+      - "backend/infra/terraform/**"
       - ".github/workflows/terraform.yml"
       - "backend/tests/terraform/**"
   workflow_dispatch:
@@ -40,10 +40,10 @@ jobs:
           terraform_wrapper: false
 
       - name: Terraform fmt
-        run: terraform fmt -check -recursive infra/terraform
+        run: terraform fmt -check -recursive backend/infra/terraform
 
       - name: Terraform init + validate (staging, no backend)
-        working-directory: infra/terraform/envs/staging
+        working-directory: backend/infra/terraform/envs/staging
         run: |
           terraform init -backend=false
           terraform validate
@@ -51,12 +51,12 @@ jobs:
       - name: Terraform init + validate (dev/prod, no backend)
         run: |
           for env in dev prod; do
-            terraform -chdir=infra/terraform/envs/$env init -backend=false
-            terraform -chdir=infra/terraform/envs/$env validate
+            terraform -chdir=backend/infra/terraform/envs/$env init -backend=false
+            terraform -chdir=backend/infra/terraform/envs/$env validate
           done
 
       - name: Bootstrap validate
-        working-directory: infra/terraform/bootstrap
+        working-directory: backend/infra/terraform/bootstrap
         run: |
           terraform init -backend=false
           terraform validate
@@ -102,7 +102,7 @@ jobs:
           terraform_wrapper: false
 
       - name: Terraform plan staging
-        working-directory: infra/terraform/envs/staging
+        working-directory: backend/infra/terraform/envs/staging
         run: |
           test -f backend.hcl || cp backend.hcl.example backend.hcl
           terraform init -backend-config=backend.hcl
@@ -113,4 +113,4 @@ jobs:
         uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08 # v4.6.0
         with:
           name: phase-13-staging-plan
-          path: docs/evidence/release-d/phase-13-plan-staging.txt
+          path: backend/docs/evidence/release-d/phase-13-plan-staging.txt

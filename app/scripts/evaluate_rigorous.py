@@ -113,7 +113,7 @@ def main() -> None:
     parser.add_argument(
         "--out-dir",
         default="",
-        help="Evidence directory (default: release-b or artifacts/baseline_rigorous)",
+        help="Evidence directory (default: release-b or app/artifacts/baseline_rigorous)",
     )
     parser.add_argument("--skip-gradcam", action="store_true")
     parser.add_argument("--skip-robustness", action="store_true")
@@ -124,7 +124,7 @@ def main() -> None:
         args.smoke = True
 
     if live:
-        out = Path(args.out_dir or "artifacts/baseline_rigorous")
+        out = Path(args.out_dir or "app/artifacts/baseline_rigorous")
         trainloader, evalloader, eval_ds = _live_loaders(
             args.batch_size, normalize=args.normalize
         )
@@ -138,7 +138,7 @@ def main() -> None:
             "normalize": args.normalize,
         }
     else:
-        out = Path(args.out_dir or "docs/evidence/release-b")
+        out = Path(args.out_dir or "backend/docs/evidence/release-b")
         trainloader, evalloader, eval_ds = _smoke_loaders()
         split_note = {"dataset": "FakeCIFAR10", "eval_split": "smoke_subset"}
 
@@ -158,11 +158,11 @@ def main() -> None:
                     "\nResNet transfer weights are missing. Train on a GPU host first:\n"
                     "  python app/scripts/train_transfer_live.py --device cuda\n"
                     "Or use the Colab notebook app/notebooks/colab_transfer_gpu.ipynb, then place\n"
-                    "model_best.pth under artifacts/transfer_live/.\n"
+                    "model_best.pth under app/artifacts/transfer_live/.\n"
                     "CPU champion (available now):\n"
                     "  python app/scripts/evaluate_rigorous.py --live --model ImprovedCNN "
-                    "--checkpoint artifacts/improved_boost/model_best.pth "
-                    "--out-dir artifacts/improved_boost_rigorous_tta --tta"
+                    "--checkpoint app/artifacts/improved_boost/model_best.pth "
+                    "--out-dir app/artifacts/improved_boost_rigorous_tta --tta"
                 )
             raise SystemExit(f"Model artifact not found: {ckpt}{hint}")
         load_state_dict(model, ckpt)

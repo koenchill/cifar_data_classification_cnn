@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fail CI when pip-audit findings are not covered by security/sca-allowlist.txt."""
+"""Fail CI when pip-audit findings are not covered by backend/security/sca-allowlist.txt."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_ALLOWLIST = ROOT / "security" / "sca-allowlist.txt"
+DEFAULT_ALLOWLIST = ROOT / "backend" / "security" / "sca-allowlist.txt"
 
 
 def load_allowlist(path: Path) -> set[str]:

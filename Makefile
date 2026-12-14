@@ -27,4 +27,4 @@ precommit:
 	pre-commit run --all-files
 
 phase:
-	@echo "Open docs/implementation/CURSOR_EXECUTION_PLAN.md and run one phase card."
+	@echo "Open backend/docs/implementation/CURSOR_EXECUTION_PLAN.md and run one phase card."

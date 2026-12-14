@@ -27,9 +27,9 @@ def main() -> None:
     sys.path.insert(0, str(root / "app" / "tests" / "unit"))
     from fake_cifar import FakeCIFAR10
 
-    out = Path("docs/evidence/release-b")
+    out = Path("backend/docs/evidence/release-b")
     out.mkdir(parents=True, exist_ok=True)
-    art = Path("artifacts/champion_smoke")
+    art = Path("app/artifacts/champion_smoke")
     art.mkdir(parents=True, exist_ok=True)
 
     train = Subset(FakeCIFAR10(train=True), list(range(128)))

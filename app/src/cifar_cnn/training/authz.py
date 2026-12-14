@@ -6,9 +6,9 @@ from pathlib import Path
 
 # Deny-by-default roots per identity.
 IDENTITY_WRITE_ROOTS: dict[str, tuple[str, ...]] = {
-    "training": ("artifacts/",),
-    "eval": ("artifacts/", "docs/evidence/"),
-    "release": ("app/models/", "backend/models/", "artifacts/release/"),
+    "training": ("app/artifacts/",),
+    "eval": ("app/artifacts/", "backend/docs/evidence/"),
+    "release": ("app/models/", "backend/models/", "app/artifacts/release/"),
 }
 
 # Code and VCS trees are never writable through training APIs. app/ and backend/ also hold
@@ -26,8 +26,9 @@ BLOCKED_PREFIXES: tuple[str, ...] = (
     "backend/scripts/",
     "backend/configs/",
     "frontend/",
-    "deploy/",
-    "infra/",
+    "backend/deploy/",
+    "backend/infra/",
+    "backend/security/",
     ".git/",
     ".github/",
 )
