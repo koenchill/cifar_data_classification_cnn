@@ -37,7 +37,7 @@
 [Developer workstation / Colab GPU]
         | train / eval (offline)
         v
-[src/cifar_cnn + configs] --> [artifacts / models / bundles]
+[app/ + backend/ + configs] --> [artifacts / models / bundles]
                                       |
                                       v
 [Authenticated client] --OIDC--> [FastAPI /v1/*] --load--> [model bundle]
@@ -60,12 +60,12 @@ Details: `docs/architecture/system_context.md`, `threat_model.md`, `aws_platform
 
 | Layer | Package / path | Responsibility |
 |---|---|---|
-| Data | `src/cifar_cnn/data/` | CIFAR-10 loaders, transforms, stratified splits |
-| Models | `src/cifar_cnn/models/` | SimpleCNN, ImprovedCNN, ResNet18CIFAR |
-| Training | `src/cifar_cnn/training/` | Loops, checkpoints, schedulers, tracking, authz |
-| Evaluation | `src/cifar_cnn/evaluation/` | Accuracy, P/R/F1, ROC, ECE, plots, TTA, Grad-CAM |
-| Inference | `src/cifar_cnn/inference/` | Bundle load, predict helpers, ONNX hooks |
-| API | `src/cifar_cnn/api/` | FastAPI factory, authz, predict, health |
+| Data | `app/src/cifar_cnn/data/` | CIFAR-10 loaders, transforms, stratified splits |
+| Models | `app/src/cifar_cnn/models/` | SimpleCNN, ImprovedCNN, ResNet18CIFAR |
+| Training | `app/src/cifar_cnn/training/` | Loops, checkpoints, schedulers, tracking, authz |
+| Evaluation | `app/src/cifar_cnn/evaluation/` | Accuracy, P/R/F1, ROC, ECE, plots, TTA, Grad-CAM |
+| Inference | `backend/src/cifar_cnn/inference/` | Bundle load, predict helpers, ONNX hooks |
+| API | `backend/src/cifar_cnn/api/` | FastAPI factory, authz, predict, health |
 | CLIs | `scripts/` | Thin orchestration over library code |
 | Config | `configs/{data,model,train,serve,experiments}/` | Declarative recipes |
 | Deploy | `deploy/{docker,kustomize,argocd}/` | Image + desired state |
@@ -139,7 +139,7 @@ Eval/test loaders **never** apply train augmentation (except optional **TTA at i
 
 ### 6.1 Controlled training loop
 
-`controlled_train_loop` (`src/cifar_cnn/training/controlled.py`):
+`controlled_train_loop` (`app/src/cifar_cnn/training/controlled.py`):
 
 - Seeded RNG / optional deterministic CuDNN flags
 - Optimizer: Adam | AdamW | SGD (trainable params only)
@@ -175,7 +175,7 @@ Eval/test loaders **never** apply train augmentation (except optional **TTA at i
 - Macro one-vs-rest ROC-AUC
 - ECE (max-softmax confidence — not a correctness proof)
 
-Plots: confusion heatmap, OvR ROC curves (`src/cifar_cnn/evaluation/plots.py`).
+Plots: confusion heatmap, OvR ROC curves (`app/src/cifar_cnn/evaluation/plots.py`).
 
 ### 7.2 TTA
 

@@ -13,8 +13,8 @@ Implement enterprise-hardening requirements in the application boundary.
 
 ## Allowed paths
 
-- `src/cifar_cnn/api/`
-- `src/cifar_cnn/inference/`
+- `backend/src/cifar_cnn/api/`
+- `backend/src/cifar_cnn/inference/`
 - `configs/serve/`
 - `tests/contract/`
 - `tests/security/`

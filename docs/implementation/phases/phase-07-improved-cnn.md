@@ -13,8 +13,8 @@ Evaluate controlled improvements without changing the guide baseline.
 
 ## Allowed paths
 
-- `src/cifar_cnn/models/`
-- `src/cifar_cnn/data/`
+- `app/src/cifar_cnn/models/`
+- `app/src/cifar_cnn/data/`
 - `configs/`
 - `tests/`
 - `docs/evidence/release-b/`

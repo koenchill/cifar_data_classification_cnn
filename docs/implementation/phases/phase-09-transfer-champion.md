@@ -13,7 +13,7 @@ Compare ResNet18 with SimpleCNN variants under a predeclared selection rule.
 
 ## Allowed paths
 
-- `src/cifar_cnn/models/`
+- `app/src/cifar_cnn/models/`
 - `configs/model/`
 - `configs/train/`
 - `scripts/`

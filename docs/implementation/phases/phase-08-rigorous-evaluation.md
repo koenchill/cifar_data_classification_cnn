@@ -13,7 +13,7 @@ Expand AI RMF Measure evidence beyond headline accuracy.
 
 ## Allowed paths
 
-- `src/cifar_cnn/evaluation/`
+- `app/src/cifar_cnn/evaluation/`
 - `scripts/`
 - `tests/`
 - `artifacts/`

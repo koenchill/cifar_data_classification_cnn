@@ -9,8 +9,8 @@ on:
   pull_request:
     paths:
       - "deploy/docker/**"
-      - "src/cifar_cnn/api/**"
-      - "src/cifar_cnn/inference/**"
+      - "backend/src/cifar_cnn/api/**"
+      - "backend/src/cifar_cnn/inference/**"
       - "models/bundles/**"
       - "pyproject.toml"
       - ".github/workflows/ci-image.yml"
@@ -18,8 +18,8 @@ on:
     branches: [dev, main]
     paths:
       - "deploy/docker/**"
-      - "src/cifar_cnn/api/**"
-      - "src/cifar_cnn/inference/**"
+      - "backend/src/cifar_cnn/api/**"
+      - "backend/src/cifar_cnn/inference/**"
       - "models/bundles/**"
       - "pyproject.toml"
       - ".github/workflows/ci-image.yml"

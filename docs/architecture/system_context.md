@@ -23,7 +23,7 @@
 [Developer workstation]
     | train/eval (offline)
     v
-[src/cifar_cnn + configs] ---> [artifacts/models] ---> [model bundle]
+[app/ + backend/ + configs] ---> [artifacts/models] ---> [model bundle]
                                       |
                                       v
 [Authenticated client] --OIDC--> [API / FastAPI] --load--> [model]
