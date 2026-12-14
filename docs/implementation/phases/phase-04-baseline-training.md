@@ -14,7 +14,7 @@ Train with the guide’s `CrossEntropyLoss`, `Adam(lr=0.001)`, 10 epochs, and **
 
 ## Allowed paths
 
-- `src/cifar_cnn/training/`
+- `app/src/cifar_cnn/training/`
 - `scripts/`
 - `configs/train/`
 - `tests/unit/`

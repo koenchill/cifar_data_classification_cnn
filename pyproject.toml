@@ -37,17 +37,21 @@ dev = [
   "setuptools>=78.1.1",
 ]
 
+# `cifar_cnn` is a PEP 420 namespace package split across two source roots: app/ (ML library) and backend/ (serving).
+# Imports are unchanged (cifar_cnn.models, cifar_cnn.api, ...). Neither root has a cifar_cnn/__init__.py.
 [tool.hatch.build.targets.wheel]
-packages = ["src/cifar_cnn"]
+only-include = ["app/src/cifar_cnn", "backend/src/cifar_cnn"]
+sources = ["app/src", "backend/src"]
+dev-mode-dirs = ["app/src", "backend/src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["src"]
+pythonpath = ["app/src", "backend/src"]
 
 [tool.ruff]
 line-length = 100
 target-version = "py311"
-src = ["src", "tests", "scripts"]
+src = ["app/src", "backend/src", "tests", "scripts"]
 exclude = ["scripts/_gen_phase_cards.py"]
 
 [tool.ruff.lint]
@@ -55,7 +59,7 @@ select = ["E", "F", "I", "B", "UP"]
 
 [tool.ruff.lint.per-file-ignores]
 # FastAPI/Starlette dependency-injection defaults are intentional.
-"src/cifar_cnn/api/**/*.py" = ["B008"]
+"backend/src/cifar_cnn/api/**/*.py" = ["B008"]
 "tests/security/**/*.py" = ["B008"]
 "tests/contract/**/*.py" = ["B008"]
 "tests/e2e/**/*.py" = ["B008"]
@@ -63,8 +67,10 @@ select = ["E", "F", "I", "B", "UP"]
 [tool.mypy]
 python_version = "3.11"
 strict = true
-packages = ["cifar_cnn"]
-mypy_path = "src"
+namespace_packages = true
+explicit_package_bases = true
+mypy_path = "app/src:backend/src"
+files = ["app/src/cifar_cnn", "backend/src/cifar_cnn"]
 ignore_missing_imports = true
 
 [tool.bandit]

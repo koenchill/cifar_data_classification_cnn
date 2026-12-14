@@ -101,6 +101,23 @@ def test_unauthorized_mutation_denied(tmp_path: Path, monkeypatch: pytest.Monkey
         assert_artifact_write_allowed("../outside.pt", identity="training", cwd=tmp_path)
 
 
+@pytest.mark.parametrize("identity", ["training", "eval", "release"])
+@pytest.mark.parametrize(
+    "target",
+    [
+        "app/src/cifar_cnn/models/champion.py",
+        "backend/src/cifar_cnn/api/app.py",
+        "frontend/index.html",
+        "src/cifar_cnn/x.py",
+        "tests/unit/test_x.py",
+        ".github/workflows/ci-pr.yml",
+    ],
+)
+def test_code_trees_are_never_writable(tmp_path: Path, identity: str, target: str) -> None:
+    with pytest.raises(ArtifactWriteDenied):
+        assert_artifact_write_allowed(target, identity=identity, cwd=tmp_path)
+
+
 def test_atomic_checkpoint_replace(tmp_path: Path) -> None:
     path = tmp_path / "artifacts" / "c.pt"
     path.parent.mkdir(parents=True)

@@ -14,7 +14,7 @@ Implement the guide’s exact `SimpleCNN` (no advanced substitutions) and prove 
 
 ## Allowed paths
 
-- `src/cifar_cnn/models/`
+- `app/src/cifar_cnn/models/`
 - `configs/model/`
 - `tests/unit/`
 - `docs/model_cards/`
@@ -51,7 +51,7 @@ Implement the guide’s exact `SimpleCNN` (no advanced substitutions) and prove 
 
 ## Deliverables
 
-- `src/cifar_cnn/models/simple_cnn.py`
+- `app/src/cifar_cnn/models/simple_cnn.py`
 - `configs/model/simple_cnn.yaml`
 - `docs/model_cards/simplecnn_summary.md`
 - Updated `GUIDE_TRACEABILITY.md` Step 2 rows

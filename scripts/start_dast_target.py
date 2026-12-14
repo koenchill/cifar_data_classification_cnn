@@ -38,7 +38,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--ready-timeout", type=float, default=120.0)
     args = parser.parse_args(argv)
 
-    sys.path.insert(0, str(ROOT / "src"))
+    # cifar_cnn is a namespace package split across app/ (ML library) and backend/ (serving).
+    source_roots = [str(ROOT / "app" / "src"), str(ROOT / "backend" / "src")]
+    for source_root in reversed(source_roots):
+        sys.path.insert(0, source_root)
     from cifar_cnn.inference.bundle import pack_bundle  # noqa: E402
     from cifar_cnn.models.simple_cnn import SimpleCNN  # noqa: E402
 
@@ -49,7 +52,7 @@ def main(argv: list[str] | None = None) -> int:
     env = os.environ.copy()
     env.update(
         {
-            "PYTHONPATH": str(ROOT / "src"),
+            "PYTHONPATH": os.pathsep.join(source_roots),
             "APP_ENV": "development",
             "CIFAR_CNN_OIDC_MODE": "static",
             "OIDC_ISSUER": "https://cifar-cnn.local/dast",
