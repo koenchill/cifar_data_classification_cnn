@@ -52,7 +52,7 @@ def get_settings() -> Settings:
         ),
         allow_anon_predict=_bool_env("CIFAR_CNN_ALLOW_ANON_PREDICT", False),
         model_bundle_path=os.environ.get(
-            "MODEL_BUNDLE_PATH", "models/bundles/simple_cnn-1.0.1"
+            "MODEL_BUNDLE_PATH", "backend/models/bundles/simple_cnn-1.0.1"
         ),
         max_upload_bytes=int(os.environ.get("CIFAR_CNN_MAX_UPLOAD_BYTES", str(1_000_000))),
         rate_limit_per_minute=int(os.environ.get("CIFAR_CNN_RATE_LIMIT_PER_MIN", "60")),

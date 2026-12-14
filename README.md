@@ -6,25 +6,30 @@ Enterprise-ready CIFAR-10 CNN project: guide-compliant ML baseline first, then p
 
 ```text
 .
-├── app/                      # ML application: data, models, training, evaluation
-│   └── src/cifar_cnn/        # namespace package, portion 1 of 2
-│       ├── data/             # Loaders, splits, transforms
-│       ├── models/           # SimpleCNN, improved CNN, transfer models
-│       ├── training/         # Train loops, checkpoints, tracking, artifact authz
-│       ├── evaluation/       # Metrics, robustness, Grad-CAM
-│       └── utils/            # Shared helpers (logging, seeds, IO)
+├── app/                      # ML application: everything needed to train and evaluate
+│   ├── src/cifar_cnn/        # namespace package, portion 1 of 2
+│   │   ├── data/             # Loaders, splits, transforms
+│   │   ├── models/           # SimpleCNN, improved CNN, transfer models
+│   │   ├── training/         # Train loops, checkpoints, tracking, artifact authz
+│   │   ├── evaluation/       # Metrics, robustness, Grad-CAM
+│   │   └── utils/            # Shared helpers (logging, seeds, IO)
+│   ├── configs/              # data | model | train | experiments YAML
+│   ├── scripts/              # Thin CLIs: train, evaluate, select champion, pack bundle
+│   ├── tests/                # unit (ML) | integration (baseline eval, champion selection)
+│   ├── notebooks/            # Exploration only (never production path)
+│   ├── data/                 # Local datasets + split manifests (raw ignored)
+│   └── models/               # Guide path: app/models/cnn_model.pth (weights ignored)
 ├── backend/                  # Serving: FastAPI service boundary and inference runtime
-│   └── src/cifar_cnn/        # namespace package, portion 2 of 2
-│       ├── api/              # FastAPI service boundary
-│       └── inference/        # Predict / ONNX runtime helpers, model bundle
+│   ├── src/cifar_cnn/        # namespace package, portion 2 of 2
+│   │   ├── api/              # FastAPI service boundary
+│   │   └── inference/        # Predict / ONNX runtime helpers, model bundle
+│   ├── configs/serve/        # API runtime config (dev / prod)
+│   ├── models/bundles/       # Signed, versioned model bundles served by the API
+│   ├── scripts/              # Release and security tooling: docker build, SCA gate, DAST target
+│   └── tests/                # unit (bundle, ONNX, envelope) | contract | e2e | security | integration | terraform | release
 ├── frontend/                 # Reserved for a UI; none exists yet (see frontend/README.md)
-├── configs/                  # Typed YAML/TOML configs by concern
-├── scripts/                  # Thin CLIs (train, evaluate, export)
-├── tests/                    # unit | integration | contract | security | e2e
-├── notebooks/                # Exploration only (never production path)
-├── data/                     # Local datasets + split manifests (raw ignored)
-├── models/                   # Guide path: models/cnn_model.pth (weights ignored)
 ├── artifacts/                # Local run outputs / evidence (ignored)
+├── security/                 # SCA allowlist
 ├── docs/
 │   ├── governance/           # AI RMF, RACI, risk, Zero Trust
 │   ├── architecture/         # System context, threat model

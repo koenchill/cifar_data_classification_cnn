@@ -62,7 +62,7 @@ Canonical RACI: `docs/governance/raci.md`.
 | ResNet18 Colab GPU transfer | Pending | — | — | — | — | Needs `artifacts/transfer_live/model_best.pth` |
 
 **CPU champion checkpoint:** `artifacts/improved_boost/model_best.pth`  
-**Default served bundle (image):** `models/bundles/simple_cnn-1.0.1` (guide SimpleCNN lineage — **not** yet the boost champion).  
+**Default served bundle (image):** `backend/models/bundles/simple_cnn-1.0.1` (guide SimpleCNN lineage — **not** yet the boost champion).  
 **Phase-9 formal smoke champion** (FakeCIFAR protocol only): SimpleCNN — not a live CIFAR claim (`docs/evidence/release-b/phase-09-champion-decision.json`).
 
 **Weak classes (boost+TTA):** cat (low recall), bird. Strong: automobile, ship, truck.
@@ -74,10 +74,10 @@ Canonical RACI: `docs/governance/raci.md`.
 1. [ ] Read `docs/governance/intended_use.md` and `docs/governance/risk_acceptance_release_e.md`.
 2. [ ] Clone repo; use Python 3.11; `pip install -e ".[dev]"`; `pre-commit install`.
 3. [ ] Confirm local GPU reality: this portfolio workstation is **AMD Radeon 780M** — **CUDA unavailable**. Use Colab for ResNet GPU training.
-4. [ ] Run smoke: `python scripts/train_controlled.py --smoke`.
+4. [ ] Run smoke: `python app/scripts/train_controlled.py --smoke`.
 5. [ ] Re-eval CPU champion:
    ```bash
-   python scripts/evaluate_rigorous.py --live --model ImprovedCNN \
+   python app/scripts/evaluate_rigorous.py --live --model ImprovedCNN \
      --checkpoint artifacts/improved_boost/model_best.pth \
      --out-dir artifacts/improved_boost_rigorous_tta --tta
    ```
@@ -93,21 +93,21 @@ Canonical RACI: `docs/governance/raci.md`.
 
 | Goal | Command |
 |---|---|
-| Guide baseline | `python scripts/train.py --config configs/train/baseline.yaml` |
-| Controlled / improved | `python scripts/train_controlled.py --config configs/train/improved_boost.yaml --live` |
-| GPU transfer (NVIDIA only) | `python scripts/train_transfer_live.py --device cuda` |
-| Colab | `notebooks/colab_transfer_gpu.ipynb` with `BRANCH=feature/live-rigorous-metrics-roc` |
+| Guide baseline | `python app/scripts/train.py --config app/configs/train/baseline.yaml` |
+| Controlled / improved | `python app/scripts/train_controlled.py --config app/configs/train/improved_boost.yaml --live` |
+| GPU transfer (NVIDIA only) | `python app/scripts/train_transfer_live.py --device cuda` |
+| Colab | `app/notebooks/colab_transfer_gpu.ipynb` with `BRANCH=feature/live-rigorous-metrics-roc` |
 
-Configs: `configs/train/*.yaml`. Split manifest: `data/splits/split_manifest.json` (45k/5k val, seed 42). Official test never used for tuning.
+Configs: `app/configs/train/*.yaml`. Split manifest: `app/data/splits/split_manifest.json` (45k/5k val, seed 42). Official test never used for tuning.
 
 ### 6.2 Evaluation
 
 ```bash
-python scripts/evaluate_rigorous.py --live --model ImprovedCNN \
+python app/scripts/evaluate_rigorous.py --live --model ImprovedCNN \
   --checkpoint <path.pth> --out-dir artifacts/<run> [--tta]
 
 # After Colab ResNet download:
-python scripts/evaluate_rigorous.py --live --model ResNet18CIFAR \
+python app/scripts/evaluate_rigorous.py --live --model ResNet18CIFAR \
   --normalize imagenet --checkpoint artifacts/transfer_live/model_best.pth \
   --out-dir artifacts/transfer_rigorous --tta
 ```
@@ -127,14 +127,14 @@ docker compose -f deploy/docker/compose.yaml up --build
 | `GET /v1/metadata` | Yes | Model metadata |
 | `POST /v1/predict` | Yes | Image upload; rate limited; audited |
 
-Serve configs: `configs/serve/api.dev.yaml`, `api.prod.yaml`.  
+Serve configs: `backend/configs/serve/api.dev.yaml`, `api.prod.yaml`.  
 Env template: `.env.example`.
 
 ### 6.4 Packaging / champion
 
 ```bash
-python scripts/select_champion.py   # val-only protocol
-python scripts/pack_bundle.py
+python app/scripts/select_champion.py   # val-only protocol
+python app/scripts/pack_bundle.py
 ```
 
 ---
@@ -144,10 +144,10 @@ python scripts/pack_bundle.py
 | Path | Own as App Owner? | Notes |
 |---|---|---|
 | `backend/src/cifar_cnn/api/` | **Primary** | FastAPI app factory, auth, predict |
-| `configs/serve/` | **Primary** | Dev/prod API knobs |
+| `backend/configs/serve/` | **Primary** | Dev/prod API knobs |
 | `deploy/docker/` | Shared w/ Platform | Image used to serve |
 | `deploy/kustomize/`, `deploy/argocd/` | Shared w/ Platform | Desired state |
-| `app/src/cifar_cnn/training/`, `models/` | Consult Model owner | Training & architectures |
+| `app/src/cifar_cnn/training/`, `app/models/` | Consult Model owner | Training & architectures |
 | `docs/runbooks/` | Shared w/ SRE | Ops procedures |
 | `docs/governance/` | Shared w/ AI/Security | Policy & risk |
 

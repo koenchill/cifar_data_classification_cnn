@@ -17,8 +17,8 @@ Build one hardened signed image and derive compute requirements from measurement
 - `.github/workflows/`
 - `docs/architecture/`
 - `docs/evidence/release-c/`
-- `scripts/`
-- `tests/`
+- `backend/scripts/`
+- `backend/tests/`
 
 ## Forbidden
 

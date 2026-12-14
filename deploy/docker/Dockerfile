@@ -69,8 +69,8 @@ COPY --from=builder --chown=app:app /opt/venv /opt/venv
 # cifar_cnn is a namespace package split across app/ and backend/; both portions land in one directory.
 COPY --chown=app:app app/src/cifar_cnn ./src/cifar_cnn
 COPY --chown=app:app backend/src/cifar_cnn ./src/cifar_cnn
-COPY --chown=app:app models/bundles/simple_cnn-1.0.1 ./models/bundles/simple_cnn-1.0.1
-COPY --chown=app:app configs/serve ./configs/serve
+COPY --chown=app:app backend/models/bundles/simple_cnn-1.0.1 ./models/bundles/simple_cnn-1.0.1
+COPY --chown=app:app backend/configs/serve ./configs/serve
 
 # Ensure package is importable without writable site-packages installs.
 ENV PYTHONPATH=/app/src

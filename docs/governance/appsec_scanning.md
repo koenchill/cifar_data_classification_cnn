@@ -19,7 +19,7 @@ Also retained in `ci-pr` lint-test: Bandit + `detect-secrets`.
 
 | Tool | Scope | Gate |
 |---|---|---|
-| pip-audit | Installed `[dev]` env | New IDs must be allowlisted via `scripts/check_sca_allowlist.py` |
+| pip-audit | Installed `[dev]` env | New IDs must be allowlisted via `backend/scripts/check_sca_allowlist.py` |
 | Trivy fs | Repository filesystem | Fail on **CRITICAL** unfixed |
 | OSV-Scanner | Source tree | Report artifact (inventory) |
 
@@ -31,7 +31,7 @@ Container image SCA/signing remains in `ci-image` (Trivy image CRITICAL + cosign
 
 | Tool | Target | Gate |
 |---|---|---|
-| OWASP ZAP baseline | Ephemeral API from `scripts/start_dast_target.py` | Fail on ZAP **FAIL** severities (`-I` ignores WARN noise) |
+| OWASP ZAP baseline | Ephemeral API from `backend/scripts/start_dast_target.py` | Fail on ZAP **FAIL** severities (`-I` ignores WARN noise) |
 
 Target runs in development mode with a packed FakeCIFAR-sized SimpleCNN bundle, static HS256 OIDC, anonymous predict **disabled**.
 

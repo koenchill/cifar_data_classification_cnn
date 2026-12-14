@@ -14,10 +14,10 @@ Compare ResNet18 with SimpleCNN variants under a predeclared selection rule.
 ## Allowed paths
 
 - `app/src/cifar_cnn/models/`
-- `configs/model/`
-- `configs/train/`
-- `scripts/`
-- `tests/`
+- `app/configs/model/`
+- `app/configs/train/`
+- `app/scripts/`
+- `app/tests/`
 - `docs/model_cards/`
 - `docs/evidence/release-b/`
 
@@ -53,7 +53,7 @@ Compare ResNet18 with SimpleCNN variants under a predeclared selection rule.
 ## Verify
 
 ```text
-pytest -q tests/integration -k champion_selection
+pytest -q app/tests/integration -k champion_selection
 ```
 
 ## Cursor prompt (copy)

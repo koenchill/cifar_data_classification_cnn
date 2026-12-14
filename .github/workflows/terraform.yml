@@ -9,13 +9,13 @@ on:
     paths:
       - "infra/terraform/**"
       - ".github/workflows/terraform.yml"
-      - "tests/terraform/**"
+      - "backend/tests/terraform/**"
   push:
     branches: [dev, main]
     paths:
       - "infra/terraform/**"
       - ".github/workflows/terraform.yml"
-      - "tests/terraform/**"
+      - "backend/tests/terraform/**"
   workflow_dispatch:
 
 concurrency:
@@ -72,7 +72,7 @@ jobs:
           python -m pip install pytest==9.0.3 pyyaml==6.0.2
 
       - name: Policy-as-code + IAM negative tests
-        run: pytest -q tests/terraform
+        run: pytest -q backend/tests/terraform
 
   oidc-plan-staging:
     # Optional: only when repository variable AWS_ROLE_TO_ASSUME is configured.

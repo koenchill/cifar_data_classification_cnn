@@ -66,8 +66,8 @@ Details: `docs/architecture/system_context.md`, `threat_model.md`, `aws_platform
 | Evaluation | `app/src/cifar_cnn/evaluation/` | Accuracy, P/R/F1, ROC, ECE, plots, TTA, Grad-CAM |
 | Inference | `backend/src/cifar_cnn/inference/` | Bundle load, predict helpers, ONNX hooks |
 | API | `backend/src/cifar_cnn/api/` | FastAPI factory, authz, predict, health |
-| CLIs | `scripts/` | Thin orchestration over library code |
-| Config | `configs/{data,model,train,serve,experiments}/` | Declarative recipes |
+| CLIs | `app/scripts/`, `backend/scripts/` | Thin orchestration over library code |
+| Config | `app/configs/{data,model,train,experiments}/`, `backend/configs/serve/` | Declarative recipes |
 | Deploy | `deploy/{docker,kustomize,argocd}/` | Image + desired state |
 | Infra | `infra/terraform/` | AWS bootstrap + env stacks |
 
@@ -83,7 +83,7 @@ Details: `docs/architecture/system_context.md`, `threat_model.md`, `aws_platform
 
 ### 4.2 Train/validation protocol
 
-- Manifest: `data/splits/split_manifest.json`
+- Manifest: `app/data/splits/split_manifest.json`
 - Stratified **45,000 / 5,000** from the **training pool only** (seed 42).
 - Official test indices never enter training or hyperparameter search.
 - Enforcement helpers: `assert_official_test_locked`, contract tests.
@@ -110,7 +110,7 @@ Eval/test loaders **never** apply train augmentation (except optional **TTA at i
 ### 5.2 ImprovedCNN (Release B / live CPU champion)
 
 - Same spatial topology + optional BatchNorm after convs + Dropout on MLP.
-- Boost recipe (`configs/train/improved_boost.yaml`):
+- Boost recipe (`app/configs/train/improved_boost.yaml`):
   - Cutout / RandomErasing, color jitter
   - AdamW + weight decay
   - Label smoothing
@@ -123,14 +123,14 @@ Eval/test loaders **never** apply train augmentation (except optional **TTA at i
 - Torchvision ResNet18 adapted for CIFAR: 3×3 stride-1 stem, no aggressive max-pool; FC→10.
 - Pretrained ImageNet weights optional (offline / Colab).
 - Freeze modes: `backbone` (stage 1) → `none` (stage 2).
-- Orchestration: `scripts/train_transfer_live.py --device {auto,cpu,cuda}`.
-- GPU configs: `configs/train/transfer_stage{1,2}_gpu.yaml`.
-- **Compute note:** Primary workstation is AMD Radeon 780M (no CUDA). GPU training is designed for **Google Colab** (`notebooks/colab_transfer_gpu.ipynb`) or other NVIDIA hosts. Target ≈ **90%+** locked-test accuracy pending completed run.
+- Orchestration: `app/scripts/train_transfer_live.py --device {auto,cpu,cuda}`.
+- GPU configs: `app/configs/train/transfer_stage{1,2}_gpu.yaml`.
+- **Compute note:** Primary workstation is AMD Radeon 780M (no CUDA). GPU training is designed for **Google Colab** (`app/notebooks/colab_transfer_gpu.ipynb`) or other NVIDIA hosts. Target ≈ **90%+** locked-test accuracy pending completed run.
 
 ### 5.4 Champion & bundle
 
-- Val-only selection rule: `configs/model/champion_selection.yaml`, `scripts/select_champion.py`.
-- Bundle pack: `scripts/pack_bundle.py` → `models/bundles/`.
+- Val-only selection rule: `app/configs/model/champion_selection.yaml`, `app/scripts/select_champion.py`.
+- Bundle pack: `app/scripts/pack_bundle.py` → `backend/models/bundles/`.
 - Default image bundle remains guide SimpleCNN (`simple_cnn-1.0.1`) unless explicitly promoted.
 
 ---
@@ -157,9 +157,9 @@ Eval/test loaders **never** apply train augmentation (except optional **TTA at i
 
 | Script | Role |
 |---|---|
-| `scripts/train.py` | Guide baseline |
-| `scripts/train_controlled.py` | Controlled / improved / `--device` override |
-| `scripts/train_transfer_live.py` | Two-stage ResNet; auto GPU YAML when `--device cuda` |
+| `app/scripts/train.py` | Guide baseline |
+| `app/scripts/train_controlled.py` | Controlled / improved / `--device` override |
+| `app/scripts/train_transfer_live.py` | Two-stage ResNet; auto GPU YAML when `--device cuda` |
 
 ---
 

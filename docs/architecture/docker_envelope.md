@@ -24,7 +24,7 @@ Local hardened Docker is a **portfolio / early-integration** path. It is **not**
 ### Build
 
 ```text
-python scripts/docker_build.py --tag cifar-cnn-api:local --load
+python backend/scripts/docker_build.py --tag cifar-cnn-api:local --load
 # or
 docker buildx build --ignorefile deploy/docker/dockerignore \
   -f deploy/docker/Dockerfile -t cifar-cnn-api:local --load .

@@ -17,7 +17,7 @@ Provision the AWS reference platform declaratively with isolated state and least
 - `.github/workflows/`
 - `docs/architecture/`
 - `docs/evidence/release-d/`
-- `tests/`
+- `backend/tests/`
 
 ## Forbidden
 

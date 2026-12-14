@@ -15,10 +15,10 @@ Implement enterprise-hardening requirements in the application boundary.
 
 - `backend/src/cifar_cnn/api/`
 - `backend/src/cifar_cnn/inference/`
-- `configs/serve/`
-- `tests/contract/`
-- `tests/security/`
-- `tests/e2e/`
+- `backend/configs/serve/`
+- `backend/tests/contract/`
+- `backend/tests/security/`
+- `backend/tests/e2e/`
 - `docs/architecture/`
 - `docs/evidence/release-c/`
 - `.env.example`
@@ -69,7 +69,7 @@ Implement enterprise-hardening requirements in the application boundary.
 ## Verify
 
 ```text
-pytest -q tests/security tests/contract
+pytest -q backend/tests/security backend/tests/contract
 ```
 
 ## Cursor prompt (copy)

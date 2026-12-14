@@ -45,14 +45,16 @@ sources = ["app/src", "backend/src"]
 dev-mode-dirs = ["app/src", "backend/src"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["app/tests", "backend/tests"]
 pythonpath = ["app/src", "backend/src"]
 
 [tool.ruff]
 line-length = 100
 target-version = "py311"
-src = ["app/src", "backend/src", "tests", "scripts"]
-exclude = ["scripts/_gen_phase_cards.py"]
+# "backend" makes `tests.*` (backend/tests, a regular package) resolve as first-party for isort.
+src = ["app/src", "backend/src", "backend", "app/scripts", "backend/scripts"]
+# Notebooks are exploration only and are never linted as production code.
+extend-exclude = ["app/notebooks"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
@@ -60,9 +62,9 @@ select = ["E", "F", "I", "B", "UP"]
 [tool.ruff.lint.per-file-ignores]
 # FastAPI/Starlette dependency-injection defaults are intentional.
 "backend/src/cifar_cnn/api/**/*.py" = ["B008"]
-"tests/security/**/*.py" = ["B008"]
-"tests/contract/**/*.py" = ["B008"]
-"tests/e2e/**/*.py" = ["B008"]
+"backend/tests/security/**/*.py" = ["B008"]
+"backend/tests/contract/**/*.py" = ["B008"]
+"backend/tests/e2e/**/*.py" = ["B008"]
 
 [tool.mypy]
 python_version = "3.11"
@@ -74,5 +76,6 @@ files = ["app/src/cifar_cnn", "backend/src/cifar_cnn"]
 ignore_missing_imports = true
 
 [tool.bandit]
-exclude_dirs = ["tests", ".venv"]
+# CI, Makefile and pre-commit scan only the library trees: `bandit -r app/src backend/src`.
+exclude_dirs = [".venv"]
 skips = ["B101"]

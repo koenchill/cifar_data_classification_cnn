@@ -16,7 +16,7 @@ Deploy the signed artifact under enforced workload, network, availability, and c
 - `deploy/kustomize/`
 - `docs/runbooks/`
 - `docs/evidence/release-d/`
-- `tests/`
+- `backend/tests/`
 
 ## Forbidden
 
@@ -52,7 +52,7 @@ Deploy the signed artifact under enforced workload, network, availability, and c
 
 ```text
 kubectl kustomize deploy/kustomize/overlays/staging
-pytest -q tests/integration -k k8s_policy
+pytest -q app/tests/integration -k k8s_policy
 ```
 
 ## Cursor prompt (copy)

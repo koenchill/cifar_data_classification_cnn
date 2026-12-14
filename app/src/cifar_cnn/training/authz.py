@@ -8,8 +8,29 @@ from pathlib import Path
 IDENTITY_WRITE_ROOTS: dict[str, tuple[str, ...]] = {
     "training": ("artifacts/",),
     "eval": ("artifacts/", "docs/evidence/"),
-    "release": ("models/", "artifacts/release/"),
+    "release": ("app/models/", "backend/models/", "artifacts/release/"),
 }
+
+# Code and VCS trees are never writable through training APIs. app/ and backend/ also hold
+# data and model artifacts (app/data, app/models, backend/models), so block the code
+# subtrees rather than the whole roots. Keep in step with .cursor/rules/repo-structure.mdc.
+BLOCKED_PREFIXES: tuple[str, ...] = (
+    "src/",
+    "tests/",
+    "app/src/",
+    "app/tests/",
+    "app/scripts/",
+    "app/configs/",
+    "backend/src/",
+    "backend/tests/",
+    "backend/scripts/",
+    "backend/configs/",
+    "frontend/",
+    "deploy/",
+    "infra/",
+    ".git/",
+    ".github/",
+)
 
 
 class ArtifactWriteDenied(PermissionError):
@@ -40,10 +61,7 @@ def assert_artifact_write_allowed(
 
     rel = normalize_rel_path(path, cwd=cwd)
     rel_posix = rel.as_posix()
-    # Code and VCS trees are never writable through training APIs.
-    # app/, backend/ and frontend/ replaced src/; keep this list in step with the structure rule.
-    blocked_prefixes = ("src/", "app/", "backend/", "frontend/", "tests/", ".git/", ".github/")
-    if any(rel_posix == p.rstrip("/") or rel_posix.startswith(p) for p in blocked_prefixes):
+    if any(rel_posix == p.rstrip("/") or rel_posix.startswith(p) for p in BLOCKED_PREFIXES):
         raise ArtifactWriteDenied(
             f"Identity '{identity}' denied write to code/VCS path '{rel_posix}'"
         )

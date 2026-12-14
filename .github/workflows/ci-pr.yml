@@ -38,7 +38,7 @@ jobs:
             --extra-index-url https://download.pytorch.org/whl/cpu
 
       - name: Ruff
-        run: ruff check app backend tests scripts
+        run: ruff check app backend
 
       - name: Mypy
         run: mypy

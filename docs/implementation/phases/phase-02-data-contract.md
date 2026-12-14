@@ -15,10 +15,10 @@ Implement the guide’s exact CIFAR-10 load/transform/DataLoader contract, then 
 ## Allowed paths
 
 - `app/src/cifar_cnn/data/`
-- `configs/data/`
-- `tests/unit/`
-- `tests/fixtures/`
-- `data/splits/`
+- `app/configs/data/`
+- `app/tests/unit/`
+- `app/tests/fixtures/`
+- `app/data/splits/`
 - `docs/governance/`
 - `docs/model_cards/`
 - `docs/evidence/release-a/`
@@ -36,7 +36,7 @@ Implement the guide’s exact CIFAR-10 load/transform/DataLoader contract, then 
 ### Guide contract (Step 1) — exact
 
   - [x] `transforms.Compose([ToTensor(), Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5))])`
-  - [x] `CIFAR10(root='./data' or project `data/`, train=True, download=True, transform=…)`
+  - [x] `CIFAR10(root='./data' or project `app/data/`, train=True, download=True, transform=…)`
   - [x] `CIFAR10(..., train=False, download=True, transform=…)`
   - [x] Train `DataLoader`: `batch_size=32`, `shuffle=True`
   - [x] Test `DataLoader`: `batch_size=32`, `shuffle=False`
@@ -62,9 +62,9 @@ Implement the guide’s exact CIFAR-10 load/transform/DataLoader contract, then 
 ## Deliverables
 
 - `app/src/cifar_cnn/data/` modules + tests
-- `configs/data/baseline.yaml` (guide loader flags)
+- `app/configs/data/baseline.yaml` (guide loader flags)
 - `docs/model_cards/data_card.md`
-- `data/splits/split_manifest.json`
+- `app/data/splits/split_manifest.json`
 - Updated rows in `docs/implementation/GUIDE_TRACEABILITY.md`
 - `docs/evidence/release-a/phase-02-gate.md`
 
@@ -78,7 +78,7 @@ Implement the guide’s exact CIFAR-10 load/transform/DataLoader contract, then 
 ## Verify
 
 ```text
-pytest -q tests/unit -k "data_contract or splits or classes or lineage"
+pytest -q app/tests/unit -k "data_contract or splits or classes or lineage"
 ```
 
 ## Done when

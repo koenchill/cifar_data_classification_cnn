@@ -15,8 +15,8 @@ Evaluate controlled improvements without changing the guide baseline.
 
 - `app/src/cifar_cnn/models/`
 - `app/src/cifar_cnn/data/`
-- `configs/`
-- `tests/`
+- `app/configs/`
+- `app/tests/`
 - `docs/evidence/release-b/`
 - `docs/governance/risk_register.md`
 
@@ -52,7 +52,7 @@ Evaluate controlled improvements without changing the guide baseline.
 ## Verify
 
 ```text
-pytest -q tests/unit -k aug_train_only
+pytest -q app/tests/unit -k aug_train_only
 ```
 
 ## Cursor prompt (copy)
